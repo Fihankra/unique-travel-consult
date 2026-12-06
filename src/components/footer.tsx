@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { Logo } from "./logo";
 import { WhatsAppIcon } from "./whatsapp-icon";
 import { destinations } from "@/lib/destinations";
+import { footerNav, legalNav } from "@/lib/nav";
 import { site, whatsappLink } from "@/lib/site";
 
 export function Footer() {
   return (
     <footer className="bg-ink text-white/70">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
-        <div className="md:col-span-2">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 lg:grid-cols-[1.25fr_0.9fr_0.9fr_0.95fr_1.5fr]">
+        <div className="col-span-2 lg:col-span-1">
           <Logo inverted className="h-14 w-auto" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.description}</p>
         </div>
@@ -25,26 +26,57 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <div>
+        {footerNav.map((group) => (
+          <div key={group.title}>
+            <h4 className="text-sm font-semibold text-white">{group.title}</h4>
+            <ul className="mt-4 space-y-2 text-sm">
+              {group.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-brand">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className="col-span-2 sm:col-span-1">
           <h4 className="text-sm font-semibold text-white">Contact</h4>
-          <ul className="mt-4 space-y-3 text-sm">
+          <ul className="mt-4 space-y-2.5 text-sm">
             {site.whatsapp.map((w) => (
               <li key={w.number}>
                 <a href={whatsappLink(w.number)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-brand">
-                  <WhatsAppIcon className="h-4 w-4" /> {w.display}
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" /> {w.display}
+                </a>
+              </li>
+            ))}
+            {site.phones.map((p) => (
+              <li key={p.number}>
+                <a href={`tel:${p.number}`} className="flex items-center gap-2 hover:text-brand">
+                  <Phone className="h-4 w-4 shrink-0" /> {p.display}
                 </a>
               </li>
             ))}
             <li>
-              <a href={`mailto:${site.email}`} className="flex items-center gap-2 break-all hover:text-brand">
-                <Mail className="h-4 w-4 shrink-0" /> {site.email}
+              <a href={`mailto:${site.email}`} className="flex items-start gap-2 hover:text-brand">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{site.email}</span>
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs">
-        © {site.name}. All rights reserved.
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs">
+          <span>© {site.name}. All rights reserved.</span>
+          <nav className="flex gap-5" aria-label="Legal">
+            {legalNav.map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-brand">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   );

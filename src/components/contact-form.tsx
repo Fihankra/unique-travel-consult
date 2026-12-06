@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { sendMessage } from "@/app/contact/actions";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { contactSubjects, type ContactFields, type ContactState } from "@/lib/contact";
+import { contactSubjects, destinationOptions, fundingOptions, studyLevels, type ContactFields, type ContactState } from "@/lib/contact";
 import { site, whatsappLink } from "@/lib/site";
 
 const initialState: ContactState = { status: "idle" };
@@ -54,6 +55,12 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
   const errors = state.status === "error" ? state.fieldErrors ?? {} : {};
   const values = state.status === "error" ? state.values ?? {} : {};
   const err = (f: ContactFields) => errors[f]?.[0];
+  // Shared props for each input: styling and error wiring.
+  const a = (f: ContactFields) => ({
+    className: inputClass(err(f)),
+    "aria-invalid": !!err(f),
+    "aria-describedby": err(f) ? `${f}-error` : undefined,
+  });
 
   return (
     <form action={formAction} noValidate className="grid gap-5 rounded-card border border-line bg-white p-6 sm:p-8">
@@ -78,31 +85,86 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full name *" name="name" error={err("name")}>
-          <input id="name" name="name" type="text" autoComplete="name" required maxLength={120} defaultValue={values.name} className={inputClass(err("name"))} aria-invalid={!!err("name")} aria-describedby={err("name") ? "name-error" : undefined} />
+          <input id="name" name="name" type="text" autoComplete="name" required maxLength={120} defaultValue={values.name} {...a("name")} />
         </Field>
         <Field label="Email *" name="email" error={err("email")}>
-          <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} defaultValue={values.email} className={inputClass(err("email"))} aria-invalid={!!err("email")} aria-describedby={err("email") ? "email-error" : undefined} />
+          <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} defaultValue={values.email} {...a("email")} />
         </Field>
-        <Field label="Phone or WhatsApp" name="phone" error={err("phone")}>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} placeholder="+233 ..." defaultValue={values.phone} className={inputClass(err("phone"))} aria-invalid={!!err("phone")} aria-describedby={err("phone") ? "phone-error" : undefined} />
+        <Field label="Phone (with country code)" name="phone" error={err("phone")}>
+          <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} placeholder="+233 ..." defaultValue={values.phone} {...a("phone")} />
+        </Field>
+        <Field label="Your current location" name="current_location" error={err("current_location")}>
+          <input id="current_location" name="current_location" type="text" autoComplete="address-level2" maxLength={120} placeholder="e.g. Accra, Ghana" defaultValue={values.current_location} {...a("current_location")} />
         </Field>
         <Field label="Subject *" name="subject" error={err("subject")}>
-          <select id="subject" name="subject" required defaultValue={values.subject ?? "general"} className={inputClass(err("subject"))} aria-invalid={!!err("subject")} aria-describedby={err("subject") ? "subject-error" : undefined}>
-            {contactSubjects.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.label}
+          <select id="subject" name="subject" required defaultValue={values.subject ?? "study"} {...a("subject")}>
+            {contactSubjects.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
               </option>
             ))}
           </select>
         </Field>
       </div>
 
-      <Field label="Message *" name="message" error={err("message")}>
-        <textarea id="message" name="message" rows={6} required maxLength={4000} defaultValue={values.message} placeholder="How can we help? Tell us where and what you would like to study." className={inputClass(err("message"))} aria-invalid={!!err("message")} aria-describedby={err("message") ? "message-error" : undefined} />
+      <fieldset className="grid gap-5 border-t border-line pt-5">
+        <legend className="sr-only">Your study plans</legend>
+        <div>
+          <p className="font-display font-bold text-ink">Your study plans</p>
+          <p className="text-sm">Optional, but it helps us give you a useful answer the first time.</p>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Country you wish to study in" name="destination" error={err("destination")}>
+            <select id="destination" name="destination" defaultValue={values.destination ?? ""} {...a("destination")}>
+              <option value="">Not sure yet</option>
+              {destinationOptions.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Study level" name="study_level" error={err("study_level")}>
+            <select id="study_level" name="study_level" defaultValue={values.study_level ?? ""} {...a("study_level")}>
+              <option value="">Choose a level</option>
+              {studyLevels.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Programme or course" name="program" error={err("program")}>
+            <input id="program" name="program" type="text" maxLength={160} placeholder="e.g. MSc Data Science" defaultValue={values.program} {...a("program")} />
+          </Field>
+          <Field label="University of interest" name="university" error={err("university")}>
+            <input id="university" name="university" type="text" maxLength={160} placeholder="If you have one in mind" defaultValue={values.university} {...a("university")} />
+          </Field>
+          <Field label="How do you plan to fund your studies?" name="funding" error={err("funding")}>
+            <select id="funding" name="funding" defaultValue={values.funding ?? ""} {...a("funding")}>
+              <option value="">Choose an option</option>
+              {fundingOptions.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+      </fieldset>
+
+      <Field label="Your message or questions *" name="message" error={err("message")}>
+        <textarea id="message" name="message" rows={5} required maxLength={4000} defaultValue={values.message} placeholder="Anything you would like to ask before we contact you?" {...a("message")} />
       </Field>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="max-w-sm text-xs">We only use your details to reply to you.</p>
+        <p className="max-w-sm text-xs">
+          We only use your details to reply to you. See our{" "}
+          <Link href="/privacy" className="underline hover:text-ink">
+            privacy policy
+          </Link>
+          .
+        </p>
         <button
           type="submit"
           disabled={pending}

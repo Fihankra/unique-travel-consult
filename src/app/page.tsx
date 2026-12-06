@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, FileCheck2, Plane } from "lucide-react";
 import Image from "next/image";
 import { Hero } from "@/components/hero";
+import { PartnerStrip } from "@/components/partner-strip";
+import { TopPrograms } from "@/components/top-programs";
 import { SectionHeading } from "@/components/section";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { destinations } from "@/lib/destinations";
@@ -33,6 +35,12 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Partner universities */}
+      <PartnerStrip />
+
+      {/* Top programmes */}
+      <TopPrograms />
 
       {/* How it works */}
       <section className="bg-ink py-24 text-white/70">

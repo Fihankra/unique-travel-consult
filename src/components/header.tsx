@@ -8,7 +8,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-3 px-5">
         <Logo className="h-11 w-auto sm:h-14" />
-        <nav className="hidden items-center gap-8 text-sm font-medium text-ink md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 text-sm font-medium text-ink lg:flex" aria-label="Main">
           {mainNav.map((item) => (
             <Link key={item.href} href={item.href} className="transition hover:text-brand-dark">
               {item.label}

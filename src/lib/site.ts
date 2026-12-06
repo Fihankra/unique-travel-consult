@@ -9,6 +9,13 @@ export const site = {
     { label: "UK", display: "+44 7501 781029", number: "447501781029" },
     { label: "Ghana", display: "+233 54 425 4471", number: "233544254471" },
   ],
+  // UK office lines for calls (WhatsApp stays on the numbers above).
+  phones: [
+    { label: "UK", display: "+44 7346 483877", number: "+447346483877" },
+    { label: "UK", display: "+44 7827 244742", number: "+447827244742" },
+    { label: "UK", display: "+44 7392 625361", number: "+447392625361" },
+    { label: "UK", display: "+44 7748 888575", number: "+447748888575" },
+  ],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
 

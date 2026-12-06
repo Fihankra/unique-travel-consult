@@ -1,20 +1,14 @@
 "use server";
 
 import { z } from "zod";
-import { contactSchema, type ContactFields, type ContactState } from "@/lib/contact";
+import { contactFields, contactSchema, type ContactFields, type ContactState } from "@/lib/contact";
 import { createClient } from "@/lib/supabase/server";
 
 // Bots usually fill every field and submit instantly; people take a few seconds.
 const MIN_FILL_MS = 3000;
 
 export async function sendMessage(_prev: ContactState, formData: FormData): Promise<ContactState> {
-  const values = {
-    name: String(formData.get("name") ?? ""),
-    email: String(formData.get("email") ?? ""),
-    phone: String(formData.get("phone") ?? ""),
-    subject: String(formData.get("subject") ?? ""),
-    message: String(formData.get("message") ?? ""),
-  } satisfies Record<ContactFields, string>;
+  const values = Object.fromEntries(contactFields.map((f) => [f, String(formData.get(f) ?? "")])) as Record<ContactFields, string>;
 
   // Spam checks: hidden honeypot field must be empty, and the form must not be submitted too fast.
   const honeypot = String(formData.get("company") ?? "");
@@ -41,12 +35,19 @@ export async function sendMessage(_prev: ContactState, formData: FormData): Prom
   }
 
   const supabase = await createClient();
+  const d = parsed.data;
   const { error } = await supabase.from("inquiries").insert({
-    name: parsed.data.name,
-    email: parsed.data.email,
-    phone: parsed.data.phone ?? null,
-    subject: parsed.data.subject,
-    message: parsed.data.message,
+    name: d.name,
+    email: d.email,
+    phone: d.phone ?? null,
+    subject: d.subject,
+    current_location: d.current_location ?? null,
+    destination: d.destination ?? null,
+    study_level: d.study_level ?? null,
+    program: d.program ?? null,
+    university: d.university ?? null,
+    funding: d.funding ?? null,
+    message: d.message,
   });
 
   if (error) {

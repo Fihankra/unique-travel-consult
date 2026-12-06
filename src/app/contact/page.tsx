@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
+import Link from "next/link";
+import { Mail, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { site, whatsappLink } from "@/lib/site";
@@ -16,7 +17,11 @@ export default function ContactPage() {
         <div>
           <h1 className="text-4xl font-extrabold">Contact us</h1>
           <p className="mt-4 text-lg leading-relaxed">
-            Ask us anything about studying abroad, your application or payment. The fastest way to reach us is WhatsApp.
+            Ask us anything about studying abroad, your application or payment. The fastest way to reach us is WhatsApp, or call our UK team. You can also check our{" "}
+            <Link href="/faq" className="font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">
+              frequently asked questions
+            </Link>{" "}
+            first.
           </p>
 
           <div className="mt-8 grid gap-4">
@@ -35,11 +40,26 @@ export default function ContactPage() {
                 </span>
               </a>
             ))}
+            <div className="flex gap-4 rounded-card border border-line bg-white p-5">
+              <Phone className="mt-0.5 h-7 w-7 shrink-0 text-brand-dark" />
+              <div>
+                <span className="block text-sm">Call us (UK)</span>
+                <ul className="mt-1 grid gap-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-x-6">
+                  {site.phones.map((p) => (
+                    <li key={p.number}>
+                      <a href={`tel:${p.number}`} className="font-display text-lg font-bold whitespace-nowrap text-ink hover:text-brand-dark">
+                        {p.display}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
             <a href={`mailto:${site.email}`} className="flex items-center gap-4 rounded-card border border-line bg-white p-5 transition hover:border-brand">
               <Mail className="h-7 w-7 shrink-0 text-brand-dark" />
               <span className="min-w-0">
                 <span className="block text-sm">Email</span>
-                <span className="block break-words font-display text-lg font-bold text-ink">{site.email}</span>
+                <span className="block font-display text-[15px] font-bold text-ink [overflow-wrap:anywhere] sm:text-lg">{site.email}</span>
               </span>
             </a>
           </div>

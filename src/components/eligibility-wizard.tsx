@@ -26,15 +26,21 @@ const steps = [
 ];
 
 const destinationValues: string[] = destinationOptions.map((d) => d.value);
+const subjectValues: string[] = subjectAreas.map((o) => o.value);
+const levelValues: string[] = studyLevels.map((o) => o.value);
 
 export function EligibilityWizard() {
   const searchParams = useSearchParams();
   const [answers, setAnswers] = useState<EligibilityAnswers>(() => {
+    // Links can pre-fill answers, e.g. /eligibility?destination=uk&subject=business&level=postgraduate
     const preset = searchParams.get("destination");
+    const subject = searchParams.get("subject");
+    const level = searchParams.get("level");
     return {
       destinations: preset && destinationValues.includes(preset) ? [preset] : [],
       open_to_suggestions: false,
-      subject_areas: [],
+      subject_areas: subject && subjectValues.includes(subject) ? [subject] : [],
+      ...(level && levelValues.includes(level) ? { study_level: level } : {}),
       contact_times: [],
       consent: false as unknown as true,
     } as unknown as EligibilityAnswers;

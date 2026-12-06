@@ -20,7 +20,7 @@ Visitor → Eligibility check (free, ~3 min) → Team reviews and contacts them
 | --- | --- |
 | Business name | Unique Travel Consult |
 | Destinations | USA, Canada, Australia, UK |
-| WhatsApp / phone (UK) | +44 7392 667315 |
+| WhatsApp / phone (UK) | +44 7501 781029 (changed 2026-12-06; alternative: +44 7384 315054) |
 | WhatsApp / phone (Ghana) | +233 54 425 4471 |
 | Email | uniquetravelconsult25@gmail.com |
 | Brand colours | Navy #012562 and gold #FDBB01, from the logo |

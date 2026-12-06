@@ -6,7 +6,7 @@ export const site = {
     "Unique Travel Consult helps students apply to universities in the USA, Canada, Australia and the UK, from choosing a school to getting a visa.",
   email: "uniquetravelconsult25@gmail.com",
   whatsapp: [
-    { label: "UK", display: "+44 7392 667315", number: "447392667315" },
+    { label: "UK", display: "+44 7501 781029", number: "447501781029" },
     { label: "Ghana", display: "+233 54 425 4471", number: "233544254471" },
   ],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

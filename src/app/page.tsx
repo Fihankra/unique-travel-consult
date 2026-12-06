@@ -60,8 +60,8 @@ export default function Home() {
             <p className="mt-4 text-lg leading-relaxed">
               These are the documents you will upload with your application. Not sure about one? Message us and we will help.
             </p>
-            <Link href="/apply" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-white transition hover:bg-ink-dark">
-              Start your application <ArrowRight className="h-4 w-4" />
+            <Link href="/eligibility" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-white transition hover:bg-ink-dark">
+              Check your eligibility <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <ul className="grid gap-3">
@@ -86,7 +86,7 @@ export default function Home() {
             <p className="mt-2 max-w-xl text-ink/80">Talk to us on WhatsApp for a free consultation, or start your application today.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/apply" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-white">
+            <Link href="/eligibility" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-white">
               Apply now <Plane className="h-4 w-4" />
             </Link>
             <a href={whatsappLink(site.whatsapp[0].number)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-ink">

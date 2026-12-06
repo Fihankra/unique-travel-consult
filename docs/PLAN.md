@@ -174,7 +174,7 @@ Everything here is edited in `/admin/content`; no code change needed to update t
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 · Foundation | Repo, Vercel deploy, brand, home page, WhatsApp button | Done |
-| 2 · Public site + leads | ~~Push database schema~~ (done), destination photo hero, contact form → inbox, eligibility check → leads, email alerts, FAQ | In progress |
+| 2 · Public site + leads | ~~Push database schema~~, ~~destination photo hero~~, ~~contact form → inbox~~, ~~mobile menu~~, ~~eligibility check → leads~~ (done); email alerts, FAQ | In progress |
 | 3 · Admin dashboard (part 1) | Staff login, messages inbox, eligibility leads, content manager (partner schools, partners, credentials), About and Partners pages | |
 | 4 · Accounts + payment | Sign up / log in, Paystack fee payment with server verification | |
 | 5 · Full application | Multi-step application, document uploads, status tracker, status emails | |

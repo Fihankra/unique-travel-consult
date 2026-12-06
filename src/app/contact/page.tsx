@@ -1,30 +1,52 @@
 import type { Metadata } from "next";
 import { Mail } from "lucide-react";
+import { ContactForm } from "@/components/contact-form";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { site, whatsappLink } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Message Unique Travel Consult about studying in the USA, Canada, Australia or the UK. WhatsApp, email or send us a message.",
+};
 
 export default function ContactPage() {
   return (
-    <section className="mx-auto max-w-3xl px-5 py-20">
-      <h1 className="text-4xl font-extrabold">Contact us</h1>
-      <p className="mt-4 text-lg">The fastest way to reach us is WhatsApp. Book a free consultation any time.</p>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        {site.whatsapp.map((w) => (
-          <a key={w.number} href={whatsappLink(w.number)} target="_blank" rel="noopener noreferrer" className="rounded-card border border-line p-6 transition hover:border-brand">
-            <WhatsAppIcon className="h-6 w-6 text-[#25D366]" />
-            <p className="mt-3 text-sm">WhatsApp ({w.label})</p>
-            <p className="font-display text-xl font-bold text-ink">{w.display}</p>
-          </a>
-        ))}
-        <a href={`mailto:${site.email}`} className="rounded-card border border-line p-6 transition hover:border-brand sm:col-span-2">
-          <Mail className="h-6 w-6 text-brand-dark" />
-          <p className="mt-3 text-sm">Email</p>
-          <p className="break-all font-display text-xl font-bold text-ink">{site.email}</p>
-        </a>
+    <section className="bg-surface">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-[1fr_1.4fr]">
+        <div>
+          <h1 className="text-4xl font-extrabold">Contact us</h1>
+          <p className="mt-4 text-lg leading-relaxed">
+            Ask us anything about studying abroad, your application or payment. The fastest way to reach us is WhatsApp.
+          </p>
+
+          <div className="mt-8 grid gap-4">
+            {site.whatsapp.map((w) => (
+              <a
+                key={w.number}
+                href={whatsappLink(w.number)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 rounded-card border border-line bg-white p-5 transition hover:border-brand"
+              >
+                <WhatsAppIcon className="h-7 w-7 shrink-0 text-[#25D366]" />
+                <span>
+                  <span className="block text-sm">WhatsApp ({w.label})</span>
+                  <span className="block font-display text-lg font-bold text-ink">{w.display}</span>
+                </span>
+              </a>
+            ))}
+            <a href={`mailto:${site.email}`} className="flex items-center gap-4 rounded-card border border-line bg-white p-5 transition hover:border-brand">
+              <Mail className="h-7 w-7 shrink-0 text-brand-dark" />
+              <span className="min-w-0">
+                <span className="block text-sm">Email</span>
+                <span className="block break-words font-display text-lg font-bold text-ink">{site.email}</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <ContactForm />
       </div>
-      {/* TODO (Phase 2): contact / consultation form saving to the `inquiries` table */}
     </section>
   );
 }

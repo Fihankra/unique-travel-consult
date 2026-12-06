@@ -71,10 +71,10 @@ export function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/apply"
+              href="/eligibility"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-ink transition hover:bg-brand-dark"
             >
-              Start your application <ArrowRight className="h-4 w-4" />
+              Check your eligibility <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href={whatsappLink(site.whatsapp[0].number)}

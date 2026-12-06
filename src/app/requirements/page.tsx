@@ -21,7 +21,7 @@ export default function RequirementsPage() {
           </li>
         ))}
       </ul>
-      <Link href="/apply" className="mt-10 inline-block rounded-full bg-ink px-6 py-3.5 font-semibold text-white">Start your application</Link>
+      <Link href="/eligibility" className="mt-10 inline-block rounded-full bg-ink px-6 py-3.5 font-semibold text-white">Check your eligibility</Link>
     </section>
   );
 }

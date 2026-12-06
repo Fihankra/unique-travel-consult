@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, FileCheck2, Plane } from "lucide-react";
+import { ArrowRight, FileCheck2, Plane } from "lucide-react";
+import Image from "next/image";
+import { Hero } from "@/components/hero";
 import { SectionHeading } from "@/components/section";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { destinations } from "@/lib/destinations";
@@ -8,77 +10,25 @@ import { requirements, site, steps, whatsappLink } from "@/lib/site";
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-surface">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
-          <div>
-            <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl">
-              Study in America, Canada, Australia &amp; the UK.
-            </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed">
-              We guide you from choosing a university to landing with your student visa. One simple online application,
-              and a team that follows up for you.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/apply" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-ink transition hover:bg-brand-dark">
-                Start your application <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a
-                href={whatsappLink(site.whatsapp[0].number)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-6 py-3.5 font-semibold text-ink transition hover:border-ink/40"
-              >
-                <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> Free consultation
-              </a>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="absolute -right-10 -top-10 h-64 w-64 rounded-[2.5rem] bg-brand" aria-hidden />
-            <div className="relative rounded-card border border-line bg-white p-7 shadow-xl shadow-black/5">
-              <p className="text-sm font-semibold text-ink">Where would you like to study?</p>
-              <div className="mt-5 grid grid-cols-2 gap-3">
-                {destinations.map((d) => (
-                  <Link
-                    key={d.slug}
-                    href={`/destinations/${d.slug}`}
-                    className="flex items-center gap-3 rounded-xl border border-line px-4 py-3 text-sm font-semibold text-ink transition hover:border-brand hover:bg-brand-soft"
-                  >
-                    <span className="text-2xl">{d.flag}</span> {d.name}
-                  </Link>
-                ))}
-              </div>
-              <div className="mt-6 rounded-xl bg-surface p-4">
-                <p className="font-semibold text-ink">What you need</p>
-                <ul className="mt-3 grid gap-2 text-sm">
-                  {requirements.slice(0, 4).map((r) => (
-                    <li key={r.key} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-brand-dark" /> {r.title}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/requirements" className="mt-3 inline-block text-sm font-semibold text-ink underline decoration-brand decoration-2 underline-offset-4">
-                  See all requirements
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* Destinations */}
       <section id="destinations" className="mx-auto max-w-6xl px-5 py-24">
         <SectionHeading title="Four countries, one trusted team" intro="Choose where you want to study and we will match you with the right universities." />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((d) => (
-            <Link key={d.slug} href={`/destinations/${d.slug}`} className="group rounded-card border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand hover:shadow-lg hover:shadow-black/5">
-              <span className="text-4xl">{d.flag}</span>
-              <h3 className="mt-4 text-lg font-bold">{d.headline}</h3>
-              <p className="mt-2 text-sm leading-relaxed">{d.summary}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink">
-                Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-              </span>
+            <Link key={d.slug} href={`/destinations/${d.slug}`} className="group overflow-hidden rounded-card border border-line bg-white transition hover:-translate-y-1 hover:border-brand hover:shadow-lg hover:shadow-black/5">
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image src={d.photo.src} alt={d.photo.alt} fill placeholder="blur" sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" />
+                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-ink backdrop-blur">{d.flag} {d.city}</span>
+              </div>
+              <div className="p-6">
+                <h3 className="text-lg font-bold">{d.headline}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{d.summary}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ink">
+                  Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                </span>
+              </div>
             </Link>
           ))}
         </div>

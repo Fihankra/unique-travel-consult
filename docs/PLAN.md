@@ -37,7 +37,9 @@ Visitor → Eligibility check (free, ~3 min) → Team reviews and contacts them
 ## Sitemap
 
 - **Public site**
-    - Home, Destinations (USA, Canada, Australia, UK), How it works, Requirements, FAQ, About, Testimonials
+    - Home, Destinations (USA, Canada, Australia, UK), How it works, Requirements, FAQ, Testimonials
+    - **Partner schools** (`/partners`): list filterable by country; each destination page also shows its partner schools
+    - **About us** (`/about`): story, team, partner companies and study abroad platforms, certificates and licences
     - **Check your eligibility** (`/eligibility`): the free multi-step check
     - **Contact** (`/contact`): contact form, WhatsApp buttons, email
     - Privacy policy and terms
@@ -53,6 +55,7 @@ Visitor → Eligibility check (free, ~3 min) → Team reviews and contacts them
     - Applications: search, filter, detail view, documents, notes, status changes, CSV export
     - Payments: list of Paystack transactions and their status
     - Messages: contact form inbox with status (new, in progress, resolved) and internal notes
+    - Content: partner schools, partner companies and platforms, certificates and licences (add, edit, reorder, hide)
     - Team users and roles (admin, counsellor)
 
 ## Key features
@@ -104,7 +107,17 @@ Birth certificate, passport, academic certificate, academic transcript, personal
 - Saved to `inquiries`, email alert to the team
 - In the admin inbox each message has a status (new, in progress, resolved), assignee and internal notes; staff reply by email or WhatsApp from the message
 
-**5. Admin dashboard**
+**5. Partners and credentials (managed from the admin dashboard)**
+
+Everything here is edited in `/admin/content`; no code change needed to update the site.
+
+- **Partner schools:** name, logo, country, city, website, short description, levels offered, featured flag. Shown on `/partners`, on the matching destination page, and as a logo strip on the home page (featured ones)
+- **Partner companies and study abroad platforms:** name, logo, type (company or platform), website, short description. Shown on the About page as trust signals
+- **Certificates and licences:** title, issuing body, licence or certificate number, issue and expiry dates, image or PDF. Shown on the About page; PDFs open in a viewer
+- Each item has a published flag and a sort order, so the team can prepare an entry before it goes live
+- Logos and certificate files go to a public `site-assets` storage bucket (only staff can upload)
+
+**6. Admin dashboard**
 
 - Role-protected (`/admin`), staff only (admin, counsellor)
 - Tables with search and filters for eligibility leads, applications, payments and messages
@@ -125,7 +138,7 @@ Birth certificate, passport, academic certificate, academic transcript, personal
 | Hosting | Vercel | Preview URL per push |
 | Analytics | Vercel Analytics | No setup |
 
-**Tables** (schema in `supabase/migrations/`; not yet pushed to the remote project)
+**Tables** (schema in `supabase/migrations/`; pushed to Supabase on 2026-12-06)
 
 | Table | Main fields |
 | --- | --- |
@@ -137,6 +150,9 @@ Birth certificate, passport, academic certificate, academic transcript, personal
 | status_history | application, from, to, changed by, note |
 | notes | internal notes on applications, eligibility checks or messages |
 | inquiries | contact messages: name, email, phone, subject, message, status, assigned to |
+| partner_schools | name, logo path, country, city, website, description, levels, featured, published, sort order |
+| partners | name, logo path, type (company, platform), website, description, published, sort order |
+| credentials | title, issuer, number, issued on, expires on, file path, published, sort order |
 
 ## Brand and design direction
 
@@ -149,6 +165,7 @@ Birth certificate, passport, academic certificate, academic transcript, personal
 | Status | Green, amber, red | Portal and dashboard only |
 
 - **Logo:** the client's logo (`docs/Unique Travel Consult Logo.png`), cleaned and exported to `public/brand/logo.png` and a white version for dark backgrounds; the icon (`docs/icon.png`) is the favicon and app icon
+- **Hero:** large photos of beautiful places in the four destinations (for example New York, Toronto or Banff, Sydney Harbour, London), rotating or tied to the destination the visitor picks, with the headline and the eligibility-check button over them
 - **Type:** Plus Jakarta Sans for headings, Inter for body
 - **Feel:** generous spacing, rounded corners, plain section headings with no eyebrow labels, one clear call to action per section
 
@@ -157,8 +174,8 @@ Birth certificate, passport, academic certificate, academic transcript, personal
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 · Foundation | Repo, Vercel deploy, brand, home page, WhatsApp button | Done |
-| 2 · Public site + leads | Push database schema, contact form → inbox, eligibility check → leads, email alerts, FAQ, About | Next |
-| 3 · Admin dashboard (part 1) | Staff login, messages inbox, eligibility leads | |
+| 2 · Public site + leads | ~~Push database schema~~ (done), destination photo hero, contact form → inbox, eligibility check → leads, email alerts, FAQ | In progress |
+| 3 · Admin dashboard (part 1) | Staff login, messages inbox, eligibility leads, content manager (partner schools, partners, credentials), About and Partners pages | |
 | 4 · Accounts + payment | Sign up / log in, Paystack fee payment with server verification | |
 | 5 · Full application | Multi-step application, document uploads, status tracker, status emails | |
 | 6 · Admin (part 2) + launch | Applications, payments, notes, CSV export, SEO, domain, go live | |
@@ -178,4 +195,4 @@ Later: school and program finder, blog, online consultation booking.
 - [ ] Proof of funds: keep as a required document?
 - [ ] Domain name and who registers it
 - [ ] Email for alerts: the Gmail address, or a new one on the domain (needed for Resend sending)
-- [ ] Content: testimonials, partner schools, student count, About text
+- [ ] Content: About text, testimonials, student count; first list of partner schools, partner companies/platforms, and certificates/licences (the team can also enter these in the admin once it is built)

@@ -14,7 +14,7 @@ export default function Home() {
 
       {/* Destinations */}
       <section id="destinations" className="mx-auto max-w-6xl px-5 py-24">
-        <SectionHeading title="Four countries, one trusted team" intro="Choose where you want to study and we will match you with the right universities." />
+        <SectionHeading title="Seven countries, one trusted team" intro="Choose where you want to study and we will match you with the right universities." />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((d) => (
             <Link key={d.slug} href={`/destinations/${d.slug}`} className="group overflow-hidden rounded-card border border-line bg-white transition hover:-translate-y-1 hover:border-brand hover:shadow-lg hover:shadow-black/5">

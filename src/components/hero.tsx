@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
@@ -28,6 +28,15 @@ export function Hero() {
     const id = setTimeout(() => setActive((i) => (i + 1) % destinations.length), SLIDE_MS);
     return () => clearTimeout(id);
   }, [active, paused, reducedMotion]);
+
+  // On narrow screens the tabs scroll sideways; keep the active one in view.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row?.children[active] as HTMLElement | undefined;
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: reducedMotion ? "auto" : "smooth" });
+  }, [active, reducedMotion]);
 
   const current = destinations[active];
   const autoplay = !paused && !reducedMotion;
@@ -63,7 +72,7 @@ export function Hero() {
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-20">
         <div className="max-w-2xl">
           <h1 className="text-balance text-4xl font-extrabold leading-[1.05] text-white sm:text-6xl">
-            Study in America, Canada, Australia &amp; the UK.
+            Study in the USA, UK, Canada, Australia &amp; Europe.
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/80">
             We guide you from choosing a university to landing with your student visa. One simple online application,
@@ -101,7 +110,7 @@ export function Hero() {
 
       {/* Destination tabs */}
       <div className="mx-auto w-full max-w-6xl px-5 pb-8">
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-white/15 bg-white/15 md:grid-cols-4">
+        <div ref={tabsRef} className="flex snap-x gap-px overflow-x-auto rounded-card border border-white/15 bg-white/15 [scrollbar-width:none] lg:grid lg:grid-cols-7 lg:overflow-hidden">
           {destinations.map((d, i) => (
             <button
               key={d.slug}
@@ -109,7 +118,7 @@ export function Hero() {
               onClick={() => setActive(i)}
               aria-pressed={i === active}
               aria-label={`Show ${d.name}`}
-              className={`relative flex items-center gap-3 px-4 py-4 text-left transition ${
+              className={`relative flex min-w-[150px] flex-1 snap-start items-center gap-3 px-4 py-4 text-left transition lg:min-w-0 ${
                 i === active ? "bg-ink/70" : "bg-ink/40 hover:bg-ink/60"
               } backdrop-blur`}
             >
@@ -124,7 +133,7 @@ export function Hero() {
               </span>
               <span className="text-2xl">{d.flag}</span>
               <span>
-                <span className={`block text-sm font-semibold ${i === active ? "text-white" : "text-white/75"}`}>{d.name}</span>
+                <span className={`block text-sm font-semibold ${i === active ? "text-white" : "text-white/75"}`}>{d.shortName}</span>
                 <span className="block text-xs text-white/55">{d.city}</span>
               </span>
             </button>

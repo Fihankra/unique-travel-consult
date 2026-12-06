@@ -92,6 +92,9 @@ export const destinationOptions = opts([
   { value: "canada", label: "Canada" },
   { value: "australia", label: "Australia" },
   { value: "uk", label: "United Kingdom" },
+  { value: "germany", label: "Germany" },
+  { value: "ireland", label: "Ireland" },
+  { value: "finland", label: "Finland" },
 ] as const);
 
 export const intakes = opts([

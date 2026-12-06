@@ -6,7 +6,7 @@ import { EligibilityWizard } from "@/components/eligibility-wizard";
 export const metadata: Metadata = {
   title: "Check your eligibility",
   description:
-    "Free 3-minute eligibility check for studying in the USA, Canada, Australia or the UK. A counsellor reviews your answers and contacts you with your options.",
+    "Free 3-minute eligibility check for studying in the USA, UK, Canada, Australia, Germany, Ireland or Finland. A counsellor reviews your answers and contacts you with your options.",
 };
 
 export default function EligibilityPage() {

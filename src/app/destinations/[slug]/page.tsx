@@ -32,13 +32,13 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
           <h1 className="mt-4 text-4xl font-extrabold text-white sm:text-5xl">{d.headline}</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">{d.summary}</p>
           <Link href={`/eligibility?destination=${d.slug}`} className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-ink hover:bg-brand-dark">
-            Check your eligibility for {d.name} <ArrowRight className="h-4 w-4" />
+            Check your eligibility <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-20 md:grid-cols-3">
         <div className="rounded-card border border-line p-6 md:col-span-2">
-          <h2 className="text-xl font-bold">Why study in {d.name}</h2>
+          <h2 className="text-xl font-bold">Why {d.headline.charAt(0).toLowerCase() + d.headline.slice(1)}</h2>
           <ul className="mt-4 grid gap-3">
             {d.highlights.map((h) => (
               <li key={h} className="flex gap-3"><CheckCircle2 className="h-5 w-5 shrink-0 text-brand-dark" /> {h}</li>

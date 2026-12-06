@@ -1,9 +1,9 @@
 export const site = {
   name: "Unique Travel Consult",
   shortName: "Unique Travel",
-  tagline: "Study in America, Canada, Australia and the UK",
+  tagline: "Study in the USA, UK, Canada, Australia, Germany, Ireland and Finland",
   description:
-    "Unique Travel Consult helps students apply to universities in the USA, Canada, Australia and the UK, from choosing a school to getting a visa.",
+    "Unique Travel Consult helps students apply to universities in the USA, UK, Canada, Australia, Germany, Ireland and Finland, from choosing a school to getting a visa.",
   email: "uniquetravelconsult25@gmail.com",
   whatsapp: [
     { label: "UK", display: "+44 7501 781029", number: "447501781029" },

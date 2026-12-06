@@ -4,7 +4,7 @@ As of 2026-12-06 · Earlier version: https://claude.ai/artifact/6EoyYPczK2hyk1qD
 
 ## Summary
 
-A Next.js site on Vercel where students learn about four destinations, take a free eligibility check, then pay an application fee through Paystack and complete their full application with documents in a personal portal. The Unique Travel Consult team manages eligibility leads, applications, payments and contact messages from a private admin dashboard.
+A Next.js site on Vercel where students learn about seven destinations, take a free eligibility check, then pay an application fee through Paystack and complete their full application with documents in a personal portal. The Unique Travel Consult team manages eligibility leads, applications, payments and contact messages from a private admin dashboard.
 
 The journey follows Study Now's approach: a short, free first step that captures the lead, and the long application only after the student is committed.
 
@@ -19,7 +19,7 @@ Visitor → Eligibility check (free, ~3 min) → Team reviews and contacts them
 | Item | Value |
 | --- | --- |
 | Business name | Unique Travel Consult |
-| Destinations | USA, Canada, Australia, UK |
+| Destinations | USA, UK, Canada, Australia, Germany, Republic of Ireland, Finland (last three added 2026-12-06) |
 | WhatsApp / phone (UK) | +44 7501 781029 (changed 2026-12-06; alternative: +44 7384 315054) |
 | WhatsApp / phone (Ghana) | +233 54 425 4471 |
 | Email | uniquetravelconsult25@gmail.com |
@@ -37,7 +37,7 @@ Visitor → Eligibility check (free, ~3 min) → Team reviews and contacts them
 ## Sitemap
 
 - **Public site**
-    - Home, Destinations (USA, Canada, Australia, UK), How it works, Requirements, FAQ, Testimonials
+    - Home, Destinations (USA, UK, Canada, Australia, Germany, Ireland, Finland), How it works, Requirements, FAQ, Testimonials
     - **Partner schools** (`/partners`): list filterable by country; each destination page also shows its partner schools
     - **About us** (`/about`): story, team, partner companies and study abroad platforms, certificates and licences
     - **Check your eligibility** (`/eligibility`): the free multi-step check
@@ -84,7 +84,7 @@ Result: saved to `eligibility_checks`, email alert to the team, thank-you page s
 
 1. Personal details: first name, middle name, surname, date of birth, gender, city of birth, country of birth, nationality, marital status
 2. Contact: email, phone, WhatsApp, residential address (street, city, region, country)
-3. Passport and visa history: passport number, issue date, expiry date, place of issue; previous visas to USA, UK, Canada or Australia; any refusal with explanation
+3. Passport and visa history: passport number, issue date, expiry date, place of issue; previous visas to any of the destination countries; any refusal with explanation
 4. Education: highest qualification, school, years attended, grade, WASSCE English grade (C6 or better), study gaps with reason, English test and score
 5. Study plans: destination, level, course, intake, budget, scholarship
 6. Funding: self or sponsor; sponsor name, relationship, occupation
@@ -165,7 +165,7 @@ Everything here is edited in `/admin/content`; no code change needed to update t
 | Status | Green, amber, red | Portal and dashboard only |
 
 - **Logo:** the client's logo (`docs/Unique Travel Consult Logo.png`), cleaned and exported to `public/brand/logo.png` and a white version for dark backgrounds; the icon (`docs/icon.png`) is the favicon and app icon
-- **Hero:** large photos of beautiful places in the four destinations (for example New York, Toronto or Banff, Sydney Harbour, London), rotating or tied to the destination the visitor picks, with the headline and the eligibility-check button over them
+- **Hero:** large photos of beautiful places in each destination (New York, Toronto, Sydney, London, Berlin, Dublin, Helsinki), rotating or tied to the destination the visitor picks, with the headline and the eligibility-check button over them
 - **Type:** Plus Jakarta Sans for headings, Inter for body
 - **Feel:** generous spacing, rounded corners, plain section headings with no eyebrow labels, one clear call to action per section
 

@@ -1,6 +1,6 @@
 # Unique Travel Consult
 
-Study-abroad website and application platform for **Unique Travel Consult** (USA, Canada, Australia, UK).
+Study-abroad website and application platform for **Unique Travel Consult** (USA, UK, Canada, Australia, Germany, Ireland, Finland).
 
 - Plan: https://claude.ai/artifact/6EoyYPczK2hyk1qD6XUvtj
 - Stack: Next.js 16 (App Router, TypeScript), Tailwind CSS 4, Supabase (Postgres, Auth, Storage), Vercel

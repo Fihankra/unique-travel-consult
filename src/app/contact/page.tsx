@@ -6,7 +6,7 @@ import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Message Unique Travel Consult about studying in the USA, Canada, Australia or the UK. WhatsApp, email or send us a message.",
+  description: "Message Unique Travel Consult about studying abroad in the USA, UK, Canada, Australia, Germany, Ireland or Finland. WhatsApp, email or send us a message.",
 };
 
 export default function ContactPage() {

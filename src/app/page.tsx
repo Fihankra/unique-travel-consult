@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, GraduationCap, FileCheck2, Plane } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileCheck2, Plane } from "lucide-react";
 import { SectionHeading } from "@/components/section";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { destinations } from "@/lib/destinations";
@@ -12,10 +12,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-surface">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-bold uppercase tracking-widest text-ink">
-              <GraduationCap className="h-4 w-4" /> Study abroad consultants
-            </p>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] sm:text-6xl">
+            <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl">
               Study in America, Canada, Australia &amp; the UK.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed">
@@ -53,7 +50,7 @@ export default function Home() {
                 ))}
               </div>
               <div className="mt-6 rounded-xl bg-surface p-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-ink">What you need</p>
+                <p className="font-semibold text-ink">What you need</p>
                 <ul className="mt-3 grid gap-2 text-sm">
                   {requirements.slice(0, 4).map((r) => (
                     <li key={r.key} className="flex items-center gap-2">
@@ -72,7 +69,7 @@ export default function Home() {
 
       {/* Destinations */}
       <section id="destinations" className="mx-auto max-w-6xl px-5 py-24">
-        <SectionHeading eyebrow="Destinations" title="Four countries, one trusted team" intro="Choose where you want to study and we will match you with the right universities." />
+        <SectionHeading title="Four countries, one trusted team" intro="Choose where you want to study and we will match you with the right universities." />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {destinations.map((d) => (
             <Link key={d.slug} href={`/destinations/${d.slug}`} className="group rounded-card border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand hover:shadow-lg hover:shadow-black/5">
@@ -91,8 +88,7 @@ export default function Home() {
       <section className="bg-ink py-24 text-white/70">
         <div className="mx-auto max-w-6xl px-5">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">How it works</p>
-            <h2 className="mt-3 text-3xl font-extrabold text-white sm:text-4xl">From first chat to first lecture</h2>
+            <h2 className="text-3xl font-extrabold text-white sm:text-4xl">From first chat to first lecture</h2>
           </div>
           <ol className="mt-14 grid gap-6 md:grid-cols-5">
             {steps.map((s, i) => (
@@ -110,8 +106,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-5 py-24">
         <div className="grid items-start gap-12 md:grid-cols-2">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-dark">Requirements</p>
-            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">Get your documents ready</h2>
+            <h2 className="text-3xl font-extrabold sm:text-4xl">Get your documents ready</h2>
             <p className="mt-4 text-lg leading-relaxed">
               These are the documents you will upload with your application. Not sure about one? Message us and we will help.
             </p>

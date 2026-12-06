@@ -34,9 +34,6 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
           <Link href={`/apply?destination=${d.slug}`} className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-ink hover:bg-brand-dark">
             Apply to study in {d.name} <ArrowRight className="h-4 w-4" />
           </Link>
-          <p className="mt-10 text-[11px] text-white/45">
-            Photo: <a href={d.photo.creditUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{d.photo.credit}</a> / Unsplash
-          </p>
         </div>
       </section>
       <section className="mx-auto grid max-w-6xl gap-6 px-5 py-20 md:grid-cols-3">

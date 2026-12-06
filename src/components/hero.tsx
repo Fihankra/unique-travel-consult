@@ -100,7 +100,7 @@ export function Hero() {
       </div>
 
       {/* Destination tabs */}
-      <div className="mx-auto w-full max-w-6xl px-5 pb-6">
+      <div className="mx-auto w-full max-w-6xl px-5 pb-8">
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-white/15 bg-white/15 md:grid-cols-4">
           {destinations.map((d, i) => (
             <button
@@ -130,13 +130,6 @@ export function Hero() {
             </button>
           ))}
         </div>
-        <p className="mt-3 text-right text-[11px] text-white/45">
-          Photo:{" "}
-          <a href={current.photo.creditUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
-            {current.photo.credit}
-          </a>{" "}
-          / Unsplash
-        </p>
       </div>
     </section>
   );

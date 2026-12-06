@@ -9,7 +9,8 @@ export type Destination = {
   name: string;
   flag: string;
   city: string;
-  // Free photos from Unsplash (Unsplash License). Replace with the client's own photos when available.
+  // Free photos from Unsplash (Unsplash License: no attribution required; credit kept here for our records).
+  // Replace with the client's own photos when available.
   photo: { src: StaticImageData; alt: string; credit: string; creditUrl: string };
   headline: string;
   summary: string;

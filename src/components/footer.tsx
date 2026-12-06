@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="bg-ink text-white/70">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
-          <Logo inverted />
+          <Logo inverted className="h-14 w-auto" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed">{site.description}</p>
         </div>
         <div>

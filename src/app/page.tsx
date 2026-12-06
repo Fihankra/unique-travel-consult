@@ -110,7 +110,7 @@ export default function Home() {
             <p className="mt-4 text-lg leading-relaxed">
               These are the documents you will upload with your application. Not sure about one? Message us and we will help.
             </p>
-            <Link href="/apply" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-white transition hover:bg-black/80">
+            <Link href="/apply" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-white transition hover:bg-ink-dark">
               Start your application <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

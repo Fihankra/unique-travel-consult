@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #fdb913;
-  --color-brand-dark: #e0a200;
-  --color-brand-soft: #fff6dc;
-  --color-ink: #111111;
+  /* From the logo: gold #FDBB01, navy #012562 */
+  --color-brand: #fdbb01;
+  --color-brand-dark: #d99f00;
+  --color-brand-soft: #fff6d6;
+  --color-ink: #012562;
+  --color-ink-dark: #011a47;
   --color-body: #475467;
   --color-surface: #f7f7f5;
   --color-line: #e7e5df;

@@ -22,7 +22,7 @@ export function Header() {
         </nav>
         <Link
           href="/apply"
-          className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black/80"
+          className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-dark"
         >
           Apply now
         </Link>

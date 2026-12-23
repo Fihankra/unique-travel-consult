@@ -7,7 +7,15 @@ import { Panel } from "./ui";
 
 type Kind = "lead" | "message";
 
-export function StatusPicker({ kind, id, current, statuses }: { kind: Kind; id: string; current: string; statuses: readonly { value: string; label: string; tone: Tone }[] }) {
+export function StatusPicker({ kind, id, current, statuses, canEdit = true }: { kind: Kind; id: string; current: string; statuses: readonly { value: string; label: string; tone: Tone }[]; canEdit?: boolean }) {
+  if (!canEdit) {
+    return (
+      <p className="text-sm">
+        Status <span className="font-semibold text-ink">{statuses.find((s) => s.value === current)?.label ?? current}</span>
+        <span className="ml-2 text-xs">(view only)</span>
+      </p>
+    );
+  }
   return (
     <form action={setStatus} className="flex flex-wrap gap-2">
       <input type="hidden" name="kind" value={kind} />
@@ -29,7 +37,14 @@ export function StatusPicker({ kind, id, current, statuses }: { kind: Kind; id: 
   );
 }
 
-export function AssigneeForm({ kind, id, assignee, isMe }: { kind: Kind; id: string; assignee: string | null; isMe: boolean }) {
+export function AssigneeForm({ kind, id, assignee, isMe, canEdit = true }: { kind: Kind; id: string; assignee: string | null; isMe: boolean; canEdit?: boolean }) {
+  if (!canEdit) {
+    return (
+      <p className="text-sm">
+        Handled by <span className="font-semibold text-ink">{assignee ?? "nobody yet"}</span>
+      </p>
+    );
+  }
   return (
     <form action={setAssignee} className="flex flex-wrap items-center gap-3 text-sm">
       <input type="hidden" name="kind" value={kind} />
@@ -76,11 +91,11 @@ export function ContactButtons({ name, email, phone, whatsapp, subject }: { name
 
 export type Note = { id: number; body: string; created_at: string; author: string };
 
-export function NotesPanel({ kind, id, notes }: { kind: Kind; id: string; notes: Note[] }) {
+export function NotesPanel({ kind, id, notes, canEdit = true }: { kind: Kind; id: string; notes: Note[]; canEdit?: boolean }) {
   return (
     <Panel title="Team notes">
       <p className="-mt-3 mb-4 text-xs">Only staff can see these.</p>
-      <NoteForm kind={kind} id={id} action={addNote} />
+      {canEdit ? <NoteForm kind={kind} id={id} action={addNote} /> : notes.length === 0 && <p className="text-sm">No notes yet.</p>}
       {notes.length > 0 && (
         <ol className="mt-5 grid gap-3">
           {notes.map((n) => (

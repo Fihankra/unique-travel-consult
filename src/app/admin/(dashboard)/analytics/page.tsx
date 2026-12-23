@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AlertTriangle, Bot, Bug, FileSearch, KeyRound, MailWarning, ShieldAlert, ShieldCheck } from "lucide-react";
 import { DailyChart, type DailyPoint } from "@/components/admin/daily-chart";
-import { requireStaff } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Analytics" };
@@ -44,7 +44,7 @@ type Report = {
   devices: Row[];
   browsers: Row[];
   os: Row[];
-  security: { total: number; blocked: number; by_kind: { label: string; events: number; ips: number }[]; recent: SecurityEvent[]; ips: IpRow[] };
+  security: null | { total: number; blocked: number; by_kind: { label: string; events: number; ips: number }[]; recent: SecurityEvent[]; ips: IpRow[] };
 };
 
 const ranges = [
@@ -74,7 +74,7 @@ export default function AnalyticsPage(props: PageProps<"/admin/analytics">) {
 }
 
 async function AnalyticsReport({ searchParams }: { searchParams: PageProps<"/admin/analytics">["searchParams"] }) {
-  await requireStaff("/admin/analytics");
+  await requirePermission("analytics.view", "/admin/analytics");
   const { range } = await searchParams;
   const days = ranges.some((r) => r.value === range) ? Number(range) : 30;
 
@@ -178,12 +178,12 @@ async function AnalyticsReport({ searchParams }: { searchParams: PageProps<"/adm
         </Card>
       </div>
 
-      <Security s={r.security} />
+      {r.security && <Security s={r.security} />}
     </div>
   );
 }
 
-function Security({ s }: { s: Report["security"] }) {
+function Security({ s }: { s: NonNullable<Report["security"]> }) {
   const flagged = s.ips.filter((ip) => ip.suspicious > 0 || ip.peak_hour > HIGH_RATE_PER_HOUR);
   return (
     <section className="grid gap-6">

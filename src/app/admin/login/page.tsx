@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import { Logo } from "@/components/logo";
+import { getStaff, homeFor } from "@/lib/auth";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Staff login", robots: { index: false, follow: false } };
@@ -16,10 +18,18 @@ export default function LoginPage() {
           <h1 className="text-2xl font-extrabold">Staff login</h1>
           <p className="mt-1 text-sm">For the Unique Travel Consult team.</p>
           <Suspense fallback={null}>
+            <AlreadySignedIn />
             <LoginForm />
           </Suspense>
         </div>
       </div>
     </main>
   );
+}
+
+// Staff who are already signed in skip the form.
+async function AlreadySignedIn() {
+  const staff = await getStaff();
+  if (staff) redirect(homeFor(staff));
+  return null;
 }

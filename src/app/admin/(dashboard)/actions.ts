@@ -2,21 +2,22 @@
 
 import { refresh } from "next/cache";
 import { z } from "zod";
-import { requireStaff } from "@/lib/auth";
+import { assertPermission } from "@/lib/auth";
 import { inquiryStatuses, leadStatuses } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 
 const kind = z.enum(["lead", "message"]);
 const id = z.uuid();
 const table = { lead: "eligibility_checks", message: "inquiries" } as const;
+const managePermission = { lead: "leads.manage", message: "messages.manage" } as const;
 const statusValues = {
   lead: leadStatuses.map((s) => s.value) as string[],
   message: inquiryStatuses.map((s) => s.value) as string[],
 };
 
 export async function setStatus(formData: FormData) {
-  await requireStaff();
   const k = kind.parse(formData.get("kind"));
+  await assertPermission(managePermission[k]);
   const recordId = id.parse(formData.get("id"));
   const status = String(formData.get("status"));
   if (!statusValues[k].includes(status)) throw new Error("Unknown status");
@@ -27,8 +28,8 @@ export async function setStatus(formData: FormData) {
 }
 
 export async function setAssignee(formData: FormData) {
-  const staff = await requireStaff();
   const k = kind.parse(formData.get("kind"));
+  const staff = await assertPermission(managePermission[k]);
   const recordId = id.parse(formData.get("id"));
   const assign = formData.get("assign") === "me";
   const supabase = await createClient();
@@ -38,8 +39,8 @@ export async function setAssignee(formData: FormData) {
 }
 
 export async function addNote(formData: FormData) {
-  const staff = await requireStaff();
   const k = kind.parse(formData.get("kind"));
+  const staff = await assertPermission(managePermission[k]);
   const recordId = id.parse(formData.get("id"));
   const body = z.string().trim().min(1).max(4000).safeParse(formData.get("body"));
   if (!body.success) return;

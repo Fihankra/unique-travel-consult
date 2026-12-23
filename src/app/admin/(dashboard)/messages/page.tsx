@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Search } from "lucide-react";
 import { Empty, inputClass, StatusBadge, Tabs } from "@/components/admin/ui";
 import { cleanSearch, PAGE_SIZE, pageNumber, statusCounts } from "@/lib/admin-data";
-import { requireStaff } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 import { flagFor, inquiryStatuses, label, options, timeAgo } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,7 +27,7 @@ export default function MessagesPage(props: PageProps<"/admin/messages">) {
 }
 
 async function MessagesList({ searchParams }: { searchParams: Params }) {
-  const staff = await requireStaff("/admin/messages");
+  const staff = await requirePermission("messages.view", "/admin/messages");
   const sp = await searchParams;
   const status = inquiryStatuses.some((s) => s.value === sp.status) ? String(sp.status) : "all";
   const subject = options.contactSubjects.some((o) => o.value === sp.subject) ? String(sp.subject) : "";

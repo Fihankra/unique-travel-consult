@@ -20,3 +20,38 @@ export async function serviceRpc(fn: string, args: Record<string, unknown> = {})
   const res = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: "POST", headers: headers(), body: JSON.stringify(args), cache: "no-store" });
   if (!res.ok) console.error(`RPC ${fn} failed: ${res.status} ${await res.text()}`);
 }
+
+// Staff accounts (Auth admin API). Only call these after checking the caller is an admin.
+type AuthResult = { id?: string; error?: string; exists?: boolean };
+
+export async function createAuthUser(email: string, password: string, meta: { first_name?: string; surname?: string }): Promise<AuthResult> {
+  if (!serviceConfigured()) return { error: "The server is missing its Supabase secret key." };
+  const res = await fetch(`${url}/auth/v1/admin/users`, {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({ email, password, email_confirm: true, user_metadata: meta }),
+    cache: "no-store",
+  });
+  const body = await res.json().catch(() => ({}));
+  if (res.ok && body.id) return { id: body.id };
+  const code = String(body.error_code ?? body.code ?? "");
+  if (code === "email_exists" || (res.status === 422 && /already/i.test(String(body.msg ?? body.message)))) return { exists: true };
+  if (code === "weak_password") return { error: "That password is too weak. Use at least 10 characters with letters and numbers." };
+  console.error(`Create user failed: ${res.status} ${JSON.stringify(body)}`);
+  return { error: "The account could not be created. Please try again." };
+}
+
+export async function setAuthPassword(userId: string, password: string): Promise<AuthResult> {
+  if (!serviceConfigured()) return { error: "The server is missing its Supabase secret key." };
+  const res = await fetch(`${url}/auth/v1/admin/users/${encodeURIComponent(userId)}`, {
+    method: "PUT",
+    headers: headers(),
+    body: JSON.stringify({ password }),
+    cache: "no-store",
+  });
+  if (res.ok) return { id: userId };
+  const body = await res.json().catch(() => ({}));
+  if (String(body.error_code ?? "") === "weak_password") return { error: "That password is too weak. Use at least 10 characters with letters and numbers." };
+  console.error(`Set password failed: ${res.status} ${JSON.stringify(body)}`);
+  return { error: "The password could not be changed. Please try again." };
+}

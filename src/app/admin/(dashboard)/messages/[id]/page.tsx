@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { AssigneeForm, ContactButtons, NotesPanel, StatusPicker } from "@/components/admin/record-tools";
 import { Field, Panel, StatusBadge } from "@/components/admin/ui";
 import { notesFor, staffName } from "@/lib/admin-data";
-import { requireStaff } from "@/lib/auth";
+import { can, requirePermission } from "@/lib/auth";
 import { flagFor, formatDateTime, inquiryStatuses, label, options } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,7 +27,8 @@ export default function MessagePage(props: PageProps<"/admin/messages/[id]">) {
 
 async function Message({ params }: { params: PageProps<"/admin/messages/[id]">["params"] }) {
   const { id } = await params;
-  const staff = await requireStaff(`/admin/messages/${id}`);
+  const staff = await requirePermission("messages.view", `/admin/messages/${id}`);
+  const canEdit = can(staff, "messages.manage");
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
 
   const supabase = await createClient();
@@ -60,8 +61,8 @@ async function Message({ params }: { params: PageProps<"/admin/messages/[id]">["
         <div className="grid gap-6">
           <Panel title="Status">
             <div className="grid gap-4">
-              <StatusPicker kind="message" id={m.id} current={m.status} statuses={inquiryStatuses} />
-              <AssigneeForm kind="message" id={m.id} assignee={staffName(m.assignee)} isMe={m.assigned_to === staff.id} />
+              <StatusPicker kind="message" id={m.id} current={m.status} statuses={inquiryStatuses} canEdit={canEdit} />
+              <AssigneeForm kind="message" id={m.id} assignee={staffName(m.assignee)} isMe={m.assigned_to === staff.id} canEdit={canEdit} />
             </div>
           </Panel>
 
@@ -97,7 +98,7 @@ async function Message({ params }: { params: PageProps<"/admin/messages/[id]">["
           </div>
         </div>
 
-        <NotesPanel kind="message" id={m.id} notes={notes} />
+        <NotesPanel kind="message" id={m.id} notes={notes} canEdit={canEdit} />
       </div>
     </>
   );

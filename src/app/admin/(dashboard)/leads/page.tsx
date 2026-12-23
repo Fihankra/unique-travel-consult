@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Search } from "lucide-react";
 import { Empty, inputClass, StatusBadge, Tabs } from "@/components/admin/ui";
 import { cleanSearch, PAGE_SIZE, pageNumber, statusCounts } from "@/lib/admin-data";
-import { requireStaff } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 import { flagFor, label, labels, leadStatuses, options, timeAgo } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,7 +27,7 @@ export default function LeadsPage(props: PageProps<"/admin/leads">) {
 }
 
 async function LeadsList({ searchParams }: { searchParams: Params }) {
-  const staff = await requireStaff("/admin/leads");
+  const staff = await requirePermission("leads.view", "/admin/leads");
   const sp = await searchParams;
   const status = leadStatuses.some((s) => s.value === sp.status) ? String(sp.status) : "all";
   const destination = options.destinationOptions.some((o) => o.value === sp.destination) ? String(sp.destination) : "";

@@ -15,7 +15,7 @@ const schema = z.object({
 
 const safeNext = (v: FormDataEntryValue | null) => {
   const s = typeof v === "string" ? v : "";
-  return s.startsWith("/admin") && !s.startsWith("//") ? s : "/admin/analytics";
+  return s.startsWith("/admin") && !s.startsWith("//") ? s : "/admin/leads";
 };
 
 export async function signIn(_prev: LoginState, formData: FormData): Promise<LoginState> {

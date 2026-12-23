@@ -69,13 +69,22 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs">
-          <span>© {site.name}. All rights reserved.</span>
-          <nav className="flex gap-5" aria-label="Legal">
+          <span>
+            © {site.name}. All rights reserved. Developed by{" "}
+            <a href="https://fihankratech.com/" target="_blank" rel="noopener" className="font-semibold text-white/80 hover:text-brand">
+              Fihankra Tech
+            </a>
+          </span>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Legal">
             {legalNav.map((l) => (
               <Link key={l.href} href={l.href} className="hover:text-brand">
                 {l.label}
               </Link>
             ))}
+            {/* Signed-out visitors are sent to the login page; staff go straight to the dashboard. */}
+            <Link href="/admin" prefetch={false} className="hover:text-brand">
+              Admin
+            </Link>
           </nav>
         </div>
       </div>

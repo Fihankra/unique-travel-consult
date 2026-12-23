@@ -1,7 +1,7 @@
 // UK lines for calls (WhatsApp stays on the numbers in `site.whatsapp`). Add `name` to show who answers.
 type PhoneLine = { display: string; number: string; name?: string };
 const phoneLines: PhoneLine[] = [
-  { name: "Peter", display: "+44 7456 655645", number: "+447456655645" },
+  { display: "+44 7456 655645", number: "+447456655645" },
   { display: "+44 7346 483877", number: "+447346483877" },
   { display: "+44 7827 244742", number: "+447827244742" },
   { display: "+44 7392 625361", number: "+447392625361" },

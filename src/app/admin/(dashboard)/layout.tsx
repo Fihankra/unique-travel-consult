@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BarChart3, ExternalLink, LogOut } from "lucide-react";
+import { BarChart3, ExternalLink, Inbox, LogOut, UserCheck } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { signOut } from "../login/actions";
 
 export const metadata: Metadata = { title: { default: "Admin", template: "%s | Admin" }, robots: { index: false, follow: false } };
 
-const nav = [{ href: "/admin/analytics", label: "Analytics", icon: BarChart3 }];
+const nav = [
+  { href: "/admin/leads", label: "Leads", icon: UserCheck },
+  { href: "/admin/messages", label: "Messages", icon: Inbox },
+  { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
+];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (

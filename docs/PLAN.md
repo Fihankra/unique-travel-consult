@@ -175,7 +175,7 @@ Everything here is edited in `/admin/content`; no code change needed to update t
 | --- | --- | --- |
 | 1 · Foundation | Repo, Vercel deploy, brand, home page, WhatsApp button | Done |
 | 2 · Public site + leads | ~~Push database schema~~, ~~destination photo hero~~, ~~contact form → inbox~~ (with study details), ~~mobile menu~~, ~~eligibility check → leads~~, ~~FAQ~~, ~~About~~, ~~Partner universities (14 seeded)~~, ~~Student stories~~, ~~Blog~~, ~~Terms~~, ~~Privacy~~ (done); email alerts; client to review legal pages, FAQ and partner list | In progress |
-| 3 · Admin dashboard (part 1) | Staff login, messages inbox, eligibility leads, content manager (partner schools, partners, credentials), About and Partners pages | |
+| 3 · Admin dashboard (part 1) | ~~Staff login~~, ~~messages inbox~~, ~~eligibility leads~~ (status, assign, notes), ~~analytics + security log~~, ~~About and Partners pages~~ (done); content manager (partner schools, partners, credentials, testimonials, blog, programmes) | In progress |
 | 4 · Accounts + payment | Sign up / log in, Paystack fee payment with server verification | |
 | 5 · Full application | Multi-step application, document uploads, status tracker, status emails | |
 | 6 · Admin (part 2) + launch | Applications, payments, notes, CSV export, SEO, domain, go live | |

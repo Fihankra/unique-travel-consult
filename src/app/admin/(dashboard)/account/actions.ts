@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 const nameSchema = z.object({
   firstName: z.string().trim().min(1, { error: "Enter your first name." }).max(80),
   surname: z.string().trim().max(80),
+  phone: z.string().trim().max(30).regex(/^[+\d\s()-]*$/, { error: "Use digits, spaces and + only for the phone number." }),
 });
 
 export async function updateMyName(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -20,14 +21,14 @@ export async function updateMyName(_prev: FormState, formData: FormData): Promis
   const supabase = await createClient();
   const { error } = await supabase
     .from("profiles")
-    .update({ first_name: parsed.data.firstName, surname: parsed.data.surname || null })
+    .update({ first_name: parsed.data.firstName, surname: parsed.data.surname || null, phone: parsed.data.phone || null })
     .eq("id", me.id);
   if (error) {
     console.error(error);
     return { error: "Your name could not be saved. Please try again." };
   }
   refresh();
-  return { ok: "Name saved.", at: Date.now() };
+  return { ok: "Details saved.", at: Date.now() };
 }
 
 const passwordSchema = z

@@ -55,3 +55,27 @@ export async function setAuthPassword(userId: string, password: string): Promise
   console.error(`Set password failed: ${res.status} ${JSON.stringify(body)}`);
   return { error: "The password could not be changed. Please try again." };
 }
+
+// One-time sign-in links (invite for new students, magic link / recovery for existing ones).
+// Nothing is emailed by Supabase: the caller sends the link itself or shows it to staff.
+export async function generateAuthLink(
+  type: "invite" | "magiclink" | "recovery",
+  email: string,
+  data?: Record<string, unknown>,
+): Promise<{ userId?: string; tokenHash?: string; verifyType?: string; exists?: boolean; error?: string }> {
+  if (!serviceConfigured()) return { error: "The server is missing its Supabase secret key." };
+  const res = await fetch(`${url}/auth/v1/admin/generate_link`, {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify({ type, email, ...(data ? { data } : {}) }),
+    cache: "no-store",
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (String(body.error_code ?? "") === "email_exists" || (res.status === 422 && /already/i.test(String(body.msg ?? "")))) return { exists: true };
+    console.error(`Generate link failed: ${res.status} ${JSON.stringify(body)}`);
+    return { error: "The sign-in link could not be created. Please try again." };
+  }
+  const props = body.properties ?? body;
+  return { userId: body.user?.id ?? body.id, tokenHash: props.hashed_token, verifyType: props.verification_type ?? type };
+}

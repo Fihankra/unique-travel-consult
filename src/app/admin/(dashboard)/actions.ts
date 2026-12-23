@@ -7,9 +7,11 @@ import { inquiryStatuses, leadStatuses } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 
 const kind = z.enum(["lead", "message"]);
+const noteKind = z.enum(["lead", "message", "student"]);
 const id = z.uuid();
 const table = { lead: "eligibility_checks", message: "inquiries" } as const;
-const managePermission = { lead: "leads.manage", message: "messages.manage" } as const;
+const managePermission = { lead: "leads.manage", message: "messages.manage", student: "students.manage" } as const;
+const noteParent = { lead: "eligibility_check_id", message: "inquiry_id", student: "application_id" } as const;
 const statusValues = {
   lead: leadStatuses.map((s) => s.value) as string[],
   message: inquiryStatuses.map((s) => s.value) as string[],
@@ -39,17 +41,13 @@ export async function setAssignee(formData: FormData) {
 }
 
 export async function addNote(formData: FormData) {
-  const k = kind.parse(formData.get("kind"));
+  const k = noteKind.parse(formData.get("kind"));
   const staff = await assertPermission(managePermission[k]);
   const recordId = id.parse(formData.get("id"));
   const body = z.string().trim().min(1).max(4000).safeParse(formData.get("body"));
   if (!body.success) return;
   const supabase = await createClient();
-  const { error } = await supabase.from("notes").insert({
-    author_id: staff.id,
-    body: body.data,
-    ...(k === "lead" ? { eligibility_check_id: recordId } : { inquiry_id: recordId }),
-  });
+  const { error } = await supabase.from("notes").insert({ author_id: staff.id, body: body.data, [noteParent[k]]: recordId });
   if (error) throw new Error("Could not save the note. Please try again.");
   refresh();
 }

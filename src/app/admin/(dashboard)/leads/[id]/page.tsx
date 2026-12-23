@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, Info } from "lucide-react";
+import { ArrowLeft, ArrowRight, GraduationCap, Info } from "lucide-react";
+import { ActionForm } from "@/components/admin/action-form";
+import { SubmitButton } from "@/components/admin/submit-button";
+import { approveLead } from "../../students/actions";
+import { stageLabel, stageTone } from "@/lib/portal";
 import { AssigneeForm, ContactButtons, NotesPanel, StatusPicker } from "@/components/admin/record-tools";
-import { Field, Panel, StatusBadge } from "@/components/admin/ui";
+import { Field, inputClass, Panel, StatusBadge } from "@/components/admin/ui";
 import { notesFor, staffName } from "@/lib/admin-data";
 import { can, requirePermission } from "@/lib/auth";
 import { reviewNotes } from "@/lib/eligibility";
@@ -33,9 +37,13 @@ async function Lead({ params }: { params: PageProps<"/admin/leads/[id]">["params
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
 
   const supabase = await createClient();
-  const [{ data: d }, notes] = await Promise.all([
+  const canStudents = can(staff, "students.view");
+  const canApprove = can(staff, "students.manage");
+  const [{ data: d }, notes, { data: app }, { data: team }] = await Promise.all([
     supabase.from("eligibility_checks").select("*, assignee:profiles!eligibility_checks_assigned_to_fkey(first_name, surname, email)").eq("id", id).maybeSingle(),
     notesFor("lead", id),
+    canStudents ? supabase.from("applications").select("id, status").eq("eligibility_check_id", id).maybeSingle() : Promise.resolve({ data: null }),
+    canApprove ? supabase.from("profiles").select("id, first_name, surname, email").not("staff_role_id", "is", null).order("first_name") : Promise.resolve({ data: null }),
   ]);
   if (!d) notFound();
 
@@ -63,6 +71,47 @@ async function Lead({ params }: { params: PageProps<"/admin/leads/[id]">["params
               <AssigneeForm kind="lead" id={d.id} assignee={staffName(d.assignee)} isMe={d.assigned_to === staff.id} canEdit={canEdit} />
             </div>
           </Panel>
+
+          {(canStudents || canApprove) && (
+            <Panel title="Student portal">
+              {app ? (
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="flex items-center gap-2 text-sm">
+                    <GraduationCap className="h-4 w-4 text-brand-dark" /> Approved. {d.full_name.split(" ")[0]} has a student portal.
+                    <StatusBadge tone={stageTone(app.status)}>{stageLabel(app.status)}</StatusBadge>
+                  </p>
+                  <Link href={`/admin/students/${app.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink-dark">
+                    Open student <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              ) : canApprove ? (
+                <ActionForm action={approveLead} className="grid gap-3">
+                  <p className="text-sm">
+                    Approve {d.full_name.split(" ")[0]} to give them a portal where they upload documents, follow their progress and message their consultant. They get a link
+                    to set their password.
+                  </p>
+                  <input type="hidden" name="leadId" value={d.id} />
+                  <div className="flex flex-wrap items-end gap-2">
+                    <label className="grid min-w-0 flex-1 gap-1 text-sm font-semibold text-ink">
+                      Consultant
+                      <select name="consultantId" defaultValue={d.assigned_to ?? staff.id} className={`${inputClass} w-full`}>
+                        {(team ?? []).map((t) => (
+                          <option key={t.id} value={t.id}>
+                            {[t.first_name, t.surname].filter(Boolean).join(" ") || t.email}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <SubmitButton className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-ink-dark">
+                      <GraduationCap className="h-4 w-4" /> Approve and invite
+                    </SubmitButton>
+                  </div>
+                </ActionForm>
+              ) : (
+                <p className="text-sm">Not in the student portal yet.</p>
+              )}
+            </Panel>
+          )}
 
           <Panel title="Contact">
             <dl className="grid gap-2.5">

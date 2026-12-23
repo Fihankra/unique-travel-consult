@@ -9,6 +9,7 @@ export type Staff = {
   firstName: string | null;
   surname: string | null;
   email: string | null;
+  phone: string | null;
   isAdmin: boolean;
   roleId: string;
   roleName: string;
@@ -23,7 +24,7 @@ export const getStaff = cache(async (): Promise<Staff | null> => {
   if (!userId) return null;
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, first_name, surname, email, staff_role:staff_roles(id, key, name, permissions)")
+    .select("id, first_name, surname, email, phone, staff_role:staff_roles(id, key, name, permissions)")
     .eq("id", userId)
     .maybeSingle();
   const role = profile?.staff_role as { id: string; key: string | null; name: string; permissions: string[] } | null | undefined;
@@ -35,6 +36,7 @@ export const getStaff = cache(async (): Promise<Staff | null> => {
     firstName: profile.first_name,
     surname: profile.surname,
     email: profile.email,
+    phone: profile.phone,
     isAdmin,
     roleId: role.id,
     roleName: role.name,
@@ -44,12 +46,10 @@ export const getStaff = cache(async (): Promise<Staff | null> => {
 
 export const can = (staff: Staff | null, permission: Permission) => !!staff?.permissions.includes(permission);
 
-// The first admin page this person may open.
-export function homeFor(staff: Staff) {
-  if (can(staff, "leads.view")) return "/admin/leads";
-  if (can(staff, "messages.view")) return "/admin/messages";
-  if (can(staff, "analytics.view")) return "/admin/analytics";
-  return "/admin/account";
+// Where to send someone who opens a page their role doesn't allow: the dashboard, which
+// everyone on the team can see (it only shows what their role allows).
+export function homeFor() {
+  return "/admin";
 }
 
 // Use at the top of every admin page and admin server action.
@@ -62,13 +62,13 @@ export async function requireStaff(next = "/admin"): Promise<Staff> {
 // Pages: signed-out visitors go to login; staff without the permission go to their own home page.
 export async function requirePermission(permission: Permission, next = "/admin"): Promise<Staff> {
   const staff = await requireStaff(next);
-  if (!can(staff, permission)) redirect(homeFor(staff));
+  if (!can(staff, permission)) redirect(homeFor());
   return staff;
 }
 
 export async function requireAdmin(next = "/admin"): Promise<Staff> {
   const staff = await requireStaff(next);
-  if (!staff.isAdmin) redirect(homeFor(staff));
+  if (!staff.isAdmin) redirect(homeFor());
   return staff;
 }
 

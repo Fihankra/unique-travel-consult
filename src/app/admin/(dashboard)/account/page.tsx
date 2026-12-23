@@ -52,7 +52,7 @@ async function Account() {
         </Panel>
 
         <div className="grid content-start gap-6">
-          <Panel title="Your name">
+          <Panel title="Your details">
             <ActionForm action={updateMyName} className="grid gap-3">
               <label className={label}>
                 First name
@@ -62,7 +62,12 @@ async function Account() {
                 Surname
                 <input name="surname" maxLength={80} defaultValue={me.surname ?? ""} className={inputClass} />
               </label>
-              <SubmitButton className={btn}>Save name</SubmitButton>
+              <label className={label}>
+                Phone / WhatsApp
+                <input name="phone" type="tel" maxLength={30} defaultValue={me.phone ?? ""} placeholder="+44 7…" className={inputClass} />
+                <span className="text-xs font-normal text-body">Students you look after see this so they can call or WhatsApp you. Include the country code.</span>
+              </label>
+              <SubmitButton className={btn}>Save details</SubmitButton>
             </ActionForm>
           </Panel>
 

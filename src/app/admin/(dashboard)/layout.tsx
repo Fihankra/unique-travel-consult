@@ -1,71 +1,52 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
-import { BarChart3, ExternalLink, Inbox, KeyRound, LogOut, ShieldCheck, UserCheck, UserRound, Users } from "lucide-react";
-import { Logo } from "@/components/logo";
+import { Sidebar, sidebarScript, type NavItem } from "@/components/admin/sidebar";
+import { Toaster } from "@/components/admin/toaster";
 import { can, getStaff } from "@/lib/auth";
-import type { Permission } from "@/lib/permissions";
+import { createClient } from "@/lib/supabase/server";
 import { signOut } from "../login/actions";
 
 export const metadata: Metadata = { title: { default: "Admin", template: "%s | Admin" }, robots: { index: false, follow: false } };
 
-const nav: { href: string; label: string; icon: typeof Inbox; needs?: Permission; adminOnly?: boolean }[] = [
-  { href: "/admin/leads", label: "Leads", icon: UserCheck, needs: "leads.view" },
-  { href: "/admin/messages", label: "Messages", icon: Inbox, needs: "messages.view" },
-  { href: "/admin/analytics", label: "Analytics", icon: BarChart3, needs: "analytics.view" },
-  { href: "/admin/team", label: "Team", icon: Users, adminOnly: true },
-  { href: "/admin/roles", label: "Roles", icon: KeyRound, adminOnly: true },
-];
-
-const item = "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink hover:bg-brand-soft";
-
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-surface lg:grid lg:grid-cols-[15rem_1fr]">
-      <aside className="flex items-center justify-between gap-4 border-b border-line bg-white px-5 py-3 lg:sticky lg:top-0 lg:h-screen lg:flex-col lg:items-stretch lg:justify-start lg:border-r lg:border-b-0 lg:py-6">
-        <Logo className="h-10 w-auto shrink-0 lg:h-12" />
-        <Suspense fallback={<div className="flex-1" />}>
-          <StaffNav />
-        </Suspense>
-        <div className="flex gap-1 lg:flex-col">
-          <Link href="/" className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface">
-            <ExternalLink className="h-4 w-4" /> <span className="max-sm:sr-only">View site</span>
-          </Link>
-          <form action={signOut}>
-            <button type="submit" className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface">
-              <LogOut className="h-4 w-4" /> <span className="max-sm:sr-only">Log out</span>
-            </button>
-          </form>
-        </div>
-      </aside>
+    <div className="min-h-screen bg-surface transition-[grid-template-columns] duration-200 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:collapsed:grid-cols-[4.75rem_minmax(0,1fr)]">
+      {/* Apply the saved collapsed/expanded choice before the first paint. */}
+      <script dangerouslySetInnerHTML={{ __html: sidebarScript }} />
+      <Suspense fallback={<aside className="border-b border-line bg-white lg:h-screen lg:border-r lg:border-b-0" />}>
+        <StaffSidebar />
+      </Suspense>
       <main className="min-w-0 px-5 py-8 lg:px-10">{children}</main>
+      <Toaster />
     </div>
   );
 }
 
-async function StaffNav() {
+async function StaffSidebar() {
   const staff = await getStaff();
-  if (!staff) return <div className="flex-1" />;
-  const links = nav.filter((n) => (n.adminOnly ? staff.isAdmin : !n.needs || can(staff, n.needs)));
-  return (
-    <>
-      <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto lg:mt-8 lg:flex-none lg:flex-col" aria-label="Admin">
-        {links.map((n) => (
-          <Link key={n.href} href={n.href} className={item}>
-            <n.icon className="h-4 w-4 shrink-0 text-brand-dark" /> <span className="max-sm:sr-only">{n.label}</span>
-          </Link>
-        ))}
-      </nav>
-      <Link href="/admin/account" className="hidden rounded-lg border border-line px-3 py-2.5 hover:bg-surface lg:mt-auto lg:mb-2 lg:block">
-        <span className="flex items-center gap-2 text-sm font-semibold text-ink">
-          {staff.isAdmin ? <ShieldCheck className="h-4 w-4 shrink-0 text-brand-dark" /> : <UserRound className="h-4 w-4 shrink-0 text-brand-dark" />}
-          <span className="truncate">{staff.name}</span>
-        </span>
-        <span className="mt-0.5 block text-xs">{staff.roleName} · My account</span>
-      </Link>
-      <Link href="/admin/account" className={`${item} lg:hidden`} aria-label="My account">
-        <UserRound className="h-4 w-4 text-brand-dark" />
-      </Link>
-    </>
-  );
+  if (!staff) return <Sidebar items={[]} person={null} signOut={signOut} />;
+
+  const supabase = await createClient();
+  const countNew = async (table: "eligibility_checks" | "inquiries") => {
+    const { count } = await supabase.from(table).select("id", { count: "exact", head: true }).eq("status", "new");
+    return count ?? 0;
+  };
+  const toReview = async () => {
+    const { count } = await supabase.from("document_requests").select("id", { count: "exact", head: true }).eq("status", "submitted");
+    return count ?? 0;
+  };
+  const [newLeads, newMessages, docsToReview] = await Promise.all([
+    can(staff, "leads.view") ? countNew("eligibility_checks") : 0,
+    can(staff, "messages.view") ? countNew("inquiries") : 0,
+    can(staff, "students.view") ? toReview() : 0,
+  ]);
+
+  const items: NavItem[] = [{ href: "/admin", label: "Dashboard", icon: "dashboard" }];
+  if (can(staff, "leads.view")) items.push({ href: "/admin/leads", label: "Leads", icon: "leads", badge: newLeads });
+  if (can(staff, "messages.view")) items.push({ href: "/admin/messages", label: "Messages", icon: "messages", badge: newMessages });
+  if (can(staff, "students.view")) items.push({ href: "/admin/students", label: "Students", icon: "students", badge: docsToReview });
+  if (can(staff, "analytics.view")) items.push({ href: "/admin/analytics", label: "Analytics", icon: "analytics" });
+  if (staff.isAdmin) items.push({ href: "/admin/documents", label: "Document checklist", icon: "documents" }, { href: "/admin/team", label: "Team", icon: "team" }, { href: "/admin/roles", label: "Roles", icon: "roles" });
+
+  return <Sidebar items={items} person={{ name: staff.name, roleName: staff.roleName, isAdmin: staff.isAdmin }} signOut={signOut} />;
 }

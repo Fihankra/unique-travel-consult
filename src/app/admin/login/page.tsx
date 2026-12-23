@@ -30,6 +30,6 @@ export default function LoginPage() {
 // Staff who are already signed in skip the form.
 async function AlreadySignedIn() {
   const staff = await getStaff();
-  if (staff) redirect(homeFor(staff));
+  if (staff) redirect(homeFor());
   return null;
 }

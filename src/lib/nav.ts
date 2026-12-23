@@ -26,6 +26,7 @@ export const footerNav = [
       { href: "/how-it-works", label: "How it works" },
       { href: "/requirements", label: "Requirements" },
       { href: "/faq", label: "FAQ" },
+      { href: "/login", label: "Student login" },
     ],
   },
 ] as const;

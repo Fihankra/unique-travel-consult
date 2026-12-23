@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Search } from "lucide-react";
 import { Empty, inputClass, StatusBadge, Tabs } from "@/components/admin/ui";
-import { cleanSearch, PAGE_SIZE, pageNumber, statusCounts } from "@/lib/admin-data";
+import { Pagination, pageSize } from "@/components/admin/pagination";
+import { cleanSearch, pageNumber, statusCounts } from "@/lib/admin-data";
 import { requirePermission } from "@/lib/auth";
 import { flagFor, label, labels, leadStatuses, options, timeAgo } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
@@ -35,13 +36,14 @@ async function LeadsList({ searchParams }: { searchParams: Params }) {
   const mine = sp.mine === "1";
   const q = cleanSearch(sp.q);
   const page = pageNumber(sp.page);
+  const size = pageSize(sp.size);
 
   const supabase = await createClient();
   let query = supabase
     .from("eligibility_checks")
     .select("id, full_name, email, phone, destinations, study_level, subject_areas, preferred_intake, budget, status, created_at", { count: "exact" })
     .order("created_at", { ascending: false })
-    .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+    .range((page - 1) * size, page * size - 1);
   if (status !== "all") query = query.eq("status", status);
   if (destination) query = query.contains("destinations", [destination]);
   if (level) query = query.eq("study_level", level);
@@ -53,7 +55,7 @@ async function LeadsList({ searchParams }: { searchParams: Params }) {
 
   const link = (over: Record<string, string | undefined>) => {
     const p = new URLSearchParams();
-    const merged = { status: status === "all" ? undefined : status, destination: destination || undefined, level: level || undefined, mine: mine ? "1" : undefined, q: q || undefined, ...over };
+    const merged = { status: status === "all" ? undefined : status, size: size === 20 ? undefined : String(size), destination: destination || undefined, level: level || undefined, mine: mine ? "1" : undefined, q: q || undefined, ...over };
     Object.entries(merged).forEach(([k, v]) => v && p.set(k, v));
     const s = p.toString();
     return `/admin/leads${s ? `?${s}` : ""}`;
@@ -108,7 +110,8 @@ async function LeadsList({ searchParams }: { searchParams: Params }) {
       {!rows || rows.length === 0 ? (
         <Empty>{counts.all === 0 ? "No eligibility checks yet. They will appear here as soon as students submit the form." : "No leads match these filters."}</Empty>
       ) : (
-        <div className="overflow-x-auto rounded-card border border-line bg-white">
+        <div className="overflow-hidden rounded-card border border-line bg-white">
+          <div className="overflow-x-auto">
           <table className="w-full min-w-[56rem] text-left text-sm">
             <thead className="border-b border-line text-xs text-body">
               <tr>
@@ -150,28 +153,11 @@ async function LeadsList({ searchParams }: { searchParams: Params }) {
               })}
             </tbody>
           </table>
+          </div>
+          <Pagination page={page} size={size} total={total} noun="leads" href={(n, sz) => link({ page: n > 1 ? String(n) : undefined, size: sz === 20 ? undefined : String(sz) })} />
         </div>
       )}
 
-      {total > PAGE_SIZE && (
-        <div className="flex items-center justify-between text-sm">
-          <span>
-            Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)} of {total}
-          </span>
-          <div className="flex gap-2">
-            {page > 1 && (
-              <Link href={link({ page: String(page - 1) })} className="rounded-full border border-line bg-white px-4 py-2 font-semibold text-ink">
-                Previous
-              </Link>
-            )}
-            {page * PAGE_SIZE < total && (
-              <Link href={link({ page: String(page + 1) })} className="rounded-full border border-line bg-white px-4 py-2 font-semibold text-ink">
-                Next
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
     </>
   );
 }

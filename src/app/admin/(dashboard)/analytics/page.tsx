@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AlertTriangle, Bot, Bug, FileSearch, KeyRound, MailWarning, ShieldAlert, ShieldCheck } from "lucide-react";
+import { PagedTable } from "@/components/admin/paged-table";
 import { DailyChart, type DailyPoint } from "@/components/admin/daily-chart";
 import { requirePermission } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -186,7 +187,7 @@ async function AnalyticsReport({ searchParams }: { searchParams: PageProps<"/adm
 function Security({ s }: { s: NonNullable<Report["security"]> }) {
   const flagged = s.ips.filter((ip) => ip.suspicious > 0 || ip.peak_hour > HIGH_RATE_PER_HOUR);
   return (
-    <section className="grid gap-6">
+    <section id="security" className="grid scroll-mt-6 gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-8">
         <h2 className="text-2xl font-extrabold">Security</h2>
         <p className="flex items-center gap-2 text-sm">
@@ -226,8 +227,10 @@ function Security({ s }: { s: NonNullable<Report["security"]> }) {
         {s.ips.length === 0 ? (
           <Empty>No visits recorded in this period yet.</Empty>
         ) : (
-          <div className="-mx-5 overflow-x-auto px-5">
-            <table className="w-full min-w-[46rem] text-left text-sm">
+          <PagedTable
+            noun="IP addresses"
+            className="min-w-[46rem]"
+            head={
               <thead className="text-xs text-body">
                 <tr className="border-b border-line">
                   <th className="py-2 pr-3 font-semibold">IP address</th>
@@ -239,8 +242,8 @@ function Security({ s }: { s: NonNullable<Report["security"]> }) {
                   <th className="py-2 font-semibold">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
-                {s.ips.map((ip) => {
+            }
+            rows={s.ips.map((ip) => {
                   const suspicious = ip.suspicious > 0;
                   const busy = ip.peak_hour > HIGH_RATE_PER_HOUR;
                   return (
@@ -265,18 +268,18 @@ function Security({ s }: { s: NonNullable<Report["security"]> }) {
                     </tr>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
+          />
         )}
       </Card>
 
-      <Card title="Recent suspicious requests" note="Latest 50 in this period. Security records are deleted after 90 days.">
+      <Card title="Recent suspicious requests" note="Latest 50 in this period, 10 per page. Security records are deleted after 90 days.">
         {s.recent.length === 0 ? (
           <Empty>Nothing suspicious. Blocked scanners, injection attempts, attack tools, failed staff logins and form spam will show here.</Empty>
         ) : (
-          <div className="-mx-5 overflow-x-auto px-5">
-            <table className="w-full min-w-[52rem] text-left text-sm">
+          <PagedTable
+            noun="requests"
+            className="min-w-[52rem]"
+            head={
               <thead className="text-xs text-body">
                 <tr className="border-b border-line">
                   <th className="py-2 pr-3 font-semibold">Time</th>
@@ -287,8 +290,8 @@ function Security({ s }: { s: NonNullable<Report["security"]> }) {
                   <th className="py-2 font-semibold">Result</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
-                {s.recent.map((e, i) => {
+            }
+            rows={s.recent.map((e, i) => {
                   const meta = kinds[e.kind] ?? { label: e.kind, icon: AlertTriangle };
                   return (
                     <tr key={i}>
@@ -312,9 +315,7 @@ function Security({ s }: { s: NonNullable<Report["security"]> }) {
                     </tr>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
+          />
         )}
       </Card>
     </section>

@@ -4,7 +4,6 @@ import type { Note } from "@/components/admin/record-tools";
 // Data for the admin pages. Row level security only lets staff read these tables;
 // pages still call requireStaff() first.
 
-export const PAGE_SIZE = 50;
 
 export const cleanSearch = (q: unknown) =>
   typeof q === "string" ? q.replace(/[%,()*\\:."']/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) : "";
@@ -30,12 +29,12 @@ export async function statusCounts(table: "eligibility_checks" | "inquiries", st
   return Object.fromEntries(results) as Record<string, number>;
 }
 
-export async function notesFor(kind: "lead" | "message", id: string): Promise<Note[]> {
+export async function notesFor(kind: "lead" | "message" | "student", id: string): Promise<Note[]> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("notes")
     .select("id, body, created_at, author:profiles!notes_author_id_fkey(first_name, surname, email)")
-    .eq(kind === "lead" ? "eligibility_check_id" : "inquiry_id", id)
+    .eq(kind === "lead" ? "eligibility_check_id" : kind === "message" ? "inquiry_id" : "application_id", id)
     .order("created_at", { ascending: false });
   return (data ?? []).map((n) => ({ id: n.id, body: n.body, created_at: n.created_at, author: staffName(n.author as unknown as StaffName) ?? "Staff" }));
 }

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Search } from "lucide-react";
 import { Empty, inputClass, StatusBadge, Tabs } from "@/components/admin/ui";
-import { cleanSearch, PAGE_SIZE, pageNumber, statusCounts } from "@/lib/admin-data";
+import { Pagination, pageSize } from "@/components/admin/pagination";
+import { cleanSearch, pageNumber, statusCounts } from "@/lib/admin-data";
 import { requirePermission } from "@/lib/auth";
 import { flagFor, inquiryStatuses, label, options, timeAgo } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
@@ -34,13 +35,14 @@ async function MessagesList({ searchParams }: { searchParams: Params }) {
   const mine = sp.mine === "1";
   const q = cleanSearch(sp.q);
   const page = pageNumber(sp.page);
+  const size = pageSize(sp.size);
 
   const supabase = await createClient();
   let query = supabase
     .from("inquiries")
     .select("id, name, email, subject, destination, study_level, message, status, created_at", { count: "exact" })
     .order("created_at", { ascending: false })
-    .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+    .range((page - 1) * size, page * size - 1);
   if (status !== "all") query = query.eq("status", status);
   if (subject) query = query.eq("subject", subject);
   if (mine) query = query.eq("assigned_to", staff.id);
@@ -51,7 +53,7 @@ async function MessagesList({ searchParams }: { searchParams: Params }) {
 
   const link = (over: Record<string, string | undefined>) => {
     const p = new URLSearchParams();
-    const merged = { status: status === "all" ? undefined : status, subject: subject || undefined, mine: mine ? "1" : undefined, q: q || undefined, ...over };
+    const merged = { status: status === "all" ? undefined : status, size: size === 20 ? undefined : String(size), subject: subject || undefined, mine: mine ? "1" : undefined, q: q || undefined, ...over };
     Object.entries(merged).forEach(([k, v]) => v && p.set(k, v));
     const s = p.toString();
     return `/admin/messages${s ? `?${s}` : ""}`;
@@ -98,7 +100,8 @@ async function MessagesList({ searchParams }: { searchParams: Params }) {
       {!rows || rows.length === 0 ? (
         <Empty>{counts.all === 0 ? "No messages yet. Messages from the contact form will appear here." : "No messages match these filters."}</Empty>
       ) : (
-        <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
+        <div className="overflow-hidden rounded-card border border-line bg-white">
+        <ul className="divide-y divide-line">
           {rows.map((r) => {
             const st = inquiryStatuses.find((s) => s.value === r.status) ?? inquiryStatuses[0];
             return (
@@ -126,27 +129,10 @@ async function MessagesList({ searchParams }: { searchParams: Params }) {
             );
           })}
         </ul>
-      )}
-
-      {total > PAGE_SIZE && (
-        <div className="flex items-center justify-between text-sm">
-          <span>
-            Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)} of {total}
-          </span>
-          <div className="flex gap-2">
-            {page > 1 && (
-              <Link href={link({ page: String(page - 1) })} className="rounded-full border border-line bg-white px-4 py-2 font-semibold text-ink">
-                Previous
-              </Link>
-            )}
-            {page * PAGE_SIZE < total && (
-              <Link href={link({ page: String(page + 1) })} className="rounded-full border border-line bg-white px-4 py-2 font-semibold text-ink">
-                Next
-              </Link>
-            )}
-          </div>
+        <Pagination page={page} size={size} total={total} noun="messages" href={(n, sz) => link({ page: n > 1 ? String(n) : undefined, size: sz === 20 ? undefined : String(sz) })} />
         </div>
       )}
+
     </>
   );
 }

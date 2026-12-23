@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Admin sidebar collapsed to icons (set on <html> by the admin layout). */
+@custom-variant collapsed (&:where([data-sidebar="collapsed"] *));
+
 @theme {
   /* From the logo: gold #FDBB01, navy #012562 */
   --color-brand: #fdbb01;

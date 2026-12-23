@@ -17,6 +17,13 @@ export const permissionGroups = [
     ],
   },
   {
+    title: "Students",
+    items: [
+      { key: "students.view", label: "View students", hint: "Approved students, their documents, progress and messages." },
+      { key: "students.manage", label: "Work with students", hint: "Approve leads into the portal, review documents, update progress and message students." },
+    ],
+  },
+  {
     title: "Insights",
     items: [
       { key: "analytics.view", label: "View analytics", hint: "Visits, pages, sources, countries and devices." },

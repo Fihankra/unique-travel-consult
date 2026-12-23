@@ -91,7 +91,7 @@ export function ContactButtons({ name, email, phone, whatsapp, subject }: { name
 
 export type Note = { id: number; body: string; created_at: string; author: string };
 
-export function NotesPanel({ kind, id, notes, canEdit = true }: { kind: Kind; id: string; notes: Note[]; canEdit?: boolean }) {
+export function NotesPanel({ kind, id, notes, canEdit = true }: { kind: Kind | "student"; id: string; notes: Note[]; canEdit?: boolean }) {
   return (
     <Panel title="Team notes">
       <p className="-mt-3 mb-4 text-xs">Only staff can see these.</p>

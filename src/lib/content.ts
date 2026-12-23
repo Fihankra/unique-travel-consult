@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { fallbackPrograms, type Program } from "@/lib/programs";
 import { assetUrl, createPublicClient } from "@/lib/supabase/public";
 
 // Published content managed from the admin. Each reader is cached and tagged so the
@@ -9,6 +10,7 @@ export const contentTags = {
   credentials: "credentials",
   testimonials: "testimonials",
   posts: "posts",
+  programs: "programs",
 } as const;
 
 export type PartnerSchool = {
@@ -186,4 +188,20 @@ export async function getPost(slug: string): Promise<Post | null> {
   if (error) return logError(`post ${slug}`, error), null;
   if (!data) return null;
   return { ...toSummary(data as PostRow), body: (data as PostRow & { body: string }).body };
+}
+
+export async function getPrograms(): Promise<Program[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(contentTags.programs);
+  const db = createPublicClient();
+  if (!db) return fallbackPrograms;
+  const { data, error } = await db
+    .from("programs")
+    .select("id, title, level_label, subject, level, description, icon")
+    .eq("published", true)
+    .order("sort_order")
+    .order("title");
+  if (error) return logError("programmes", error), fallbackPrograms;
+  return data.map(({ level_label, ...r }) => ({ ...r, levelLabel: level_label }));
 }

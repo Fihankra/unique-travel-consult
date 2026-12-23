@@ -46,6 +46,7 @@ async function StaffSidebar() {
   if (can(staff, "messages.view")) items.push({ href: "/admin/messages", label: "Messages", icon: "messages", badge: newMessages });
   if (can(staff, "students.view")) items.push({ href: "/admin/students", label: "Students", icon: "students", badge: docsToReview });
   if (can(staff, "analytics.view")) items.push({ href: "/admin/analytics", label: "Analytics", icon: "analytics" });
+  if (can(staff, "content.manage")) items.push({ href: "/admin/content", label: "Website content", icon: "content" });
   if (staff.isAdmin) items.push({ href: "/admin/documents", label: "Document checklist", icon: "documents" }, { href: "/admin/team", label: "Team", icon: "team" }, { href: "/admin/roles", label: "Roles", icon: "roles" });
 
   return <Sidebar items={items} person={{ name: staff.name, roleName: staff.roleName, isAdmin: staff.isAdmin }} signOut={signOut} />;

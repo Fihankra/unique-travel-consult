@@ -161,7 +161,7 @@ export function RowTools({
   wide?: boolean;
 }) {
   return (
-    <div className="flex shrink-0 items-center gap-1">
+    <div className="ml-auto flex shrink-0 items-center gap-1">
       {sortable && (
         <>
           <ActionForm action={moveItem}>
@@ -289,7 +289,7 @@ export function Row({
 }) {
   return (
     <li
-      className={`flex flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap ${published ? "" : "bg-surface/60"}`}
+      className={`flex flex-wrap items-center gap-3 px-4 py-3 max-sm:[&>div:nth-child(2)]:basis-[calc(100%-3.75rem)] sm:flex-nowrap ${published ? "" : "bg-surface/60"}`}
     >
       {children}
     </li>

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { LogOut } from "lucide-react";
 import { studentSignOut } from "@/app/(site)/login/actions";
 import { Toaster } from "@/components/admin/toaster";
+import { LiveRefresh } from "@/components/live-refresh";
 import { Logo } from "@/components/logo";
 import { PortalNav } from "@/components/portal/portal-nav";
 import { getStudent } from "@/lib/student";
@@ -72,5 +73,11 @@ async function Nav() {
   let q = supabase.from("application_messages").select("id", { count: "exact", head: true }).eq("application_id", student.application.id).eq("from_staff", true);
   if (student.application.student_last_read_at) q = q.gt("created_at", student.application.student_last_read_at);
   const { count } = await q;
-  return <PortalNav unread={count ?? 0} />;
+  return (
+    <>
+      <PortalNav unread={count ?? 0} />
+      {/* New consultant messages, document reviews and progress changes appear without a reload. */}
+      <LiveRefresh channel="portal" tables={["application_messages", "document_requests", "applications"]} />
+    </>
+  );
 }

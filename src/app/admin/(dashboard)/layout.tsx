@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Sidebar, sidebarScript, type NavItem } from "@/components/admin/sidebar";
 import { Toaster } from "@/components/admin/toaster";
+import { LiveRefresh } from "@/components/live-refresh";
 import { can, getStaff } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "../login/actions";
@@ -49,5 +50,20 @@ async function StaffSidebar() {
   if (can(staff, "content.manage")) items.push({ href: "/admin/content", label: "Website content", icon: "content" });
   if (staff.isAdmin) items.push({ href: "/admin/documents", label: "Document checklist", icon: "documents" }, { href: "/admin/team", label: "Team", icon: "team" }, { href: "/admin/roles", label: "Roles", icon: "roles" });
 
-  return <Sidebar items={items} person={{ name: staff.name, roleName: staff.roleName, isAdmin: staff.isAdmin }} signOut={signOut} />;
+  // Tables this person can see; any change re-renders the open page (and the badges above).
+  const live = [
+    ...(can(staff, "leads.view") ? ["eligibility_checks"] : []),
+    ...(can(staff, "messages.view") ? ["inquiries"] : []),
+    ...(can(staff, "analytics.view") ? ["page_views"] : []),
+    ...(can(staff, "security.view") ? ["security_events"] : []),
+    ...(can(staff, "students.view") ? ["applications", "document_requests", "application_messages"] : []),
+    "notes",
+  ];
+
+  return (
+    <>
+      <Sidebar items={items} person={{ name: staff.name, roleName: staff.roleName, isAdmin: staff.isAdmin }} signOut={signOut} />
+      <LiveRefresh channel="admin" tables={live} delay={3000} />
+    </>
+  );
 }

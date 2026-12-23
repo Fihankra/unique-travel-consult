@@ -55,10 +55,10 @@ export function ImageField({
     setPath(next);
   }
 
-  const frame = shape === "wide" ? "aspect-[16/9] w-full" : shape === "round" ? "h-24 w-24 rounded-full" : "h-24 w-24";
+  const frame = shape === "wide" ? "aspect-[16/9] w-full max-w-xs" : shape === "round" ? "h-24 w-24 rounded-full" : "h-24 w-24";
 
   return (
-    <div className="grid gap-1.5 text-sm">
+    <div className="grid content-start gap-1.5 text-sm">
       <span className="font-semibold text-ink">
         {label} <span className="font-normal text-body">(optional)</span>
       </span>

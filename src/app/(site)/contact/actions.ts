@@ -2,6 +2,8 @@
 
 import { z } from "zod";
 import { contactFields, contactSchema, type ContactFields, type ContactState } from "@/lib/contact";
+import { headers } from "next/headers";
+import { logSecurityEvent } from "@/lib/security";
 import { createClient } from "@/lib/supabase/server";
 
 // Bots usually fill every field and submit instantly; people take a few seconds.
@@ -16,6 +18,13 @@ export async function sendMessage(_prev: ContactState, formData: FormData): Prom
   // started_at is set once the page's JavaScript runs; if it is missing (very early submit), rely on the honeypot alone.
   if (honeypot || (startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS)) {
     // Pretend it worked so bots get no signal.
+    await logSecurityEvent(await headers(), {
+      kind: "spam_blocked",
+      blocked: true,
+      method: "POST",
+      path: "/contact",
+      detail: honeypot ? "Contact form: hidden field filled in" : "Contact form: sent too quickly",
+    });
     return { status: "success" };
   }
 

@@ -4,7 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, Info, Loader2 } from "lucide-react";
-import { submitEligibility } from "@/app/eligibility/actions";
+import { submitEligibility } from "@/app/(site)/eligibility/actions";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import {
   ageRanges, applyingFrom, budgets, contactMethods, contactTimes, destinationOptions, eligibilitySchema,

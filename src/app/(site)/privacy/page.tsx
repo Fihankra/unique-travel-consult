@@ -42,8 +42,9 @@ const sections: LegalSection[] = [
             never stored by us.
           </li>
           <li>
-            <strong>Technical information:</strong> basic information your browser sends, such as IP address and browser type, kept in our hosting provider&apos;s
-            security logs.
+            <strong>Visits and security information:</strong> when you visit, we record the page, the site that sent you, your approximate location
+            (country and city), your device and browser type, and your IP address. We use this to understand how the site is used and to detect and block
+            attacks and spam.
           </li>
         </ul>
       </>
@@ -58,7 +59,8 @@ const sections: LegalSection[] = [
           <li>To assess your eligibility and recommend countries, courses and universities.</li>
           <li>To prepare and submit applications to universities and support your student visa application, when you ask us to.</li>
           <li>To take payment for our services and keep financial records.</li>
-          <li>To keep our website secure and prevent spam and fraud.</li>
+          <li>To understand which pages are useful and how people find us, using our own visit statistics (no advertising or third-party trackers).</li>
+          <li>To keep our website secure and prevent spam, fraud and attacks, for example by blocking addresses that probe for weaknesses.</li>
         </ul>
         <p>We do not sell your information, and we do not send you marketing messages unless you agree to receive them.</p>
       </>
@@ -106,7 +108,8 @@ const sections: LegalSection[] = [
       <p>
         We keep enquiries and eligibility checks for up to two years after our last contact with you, so we can pick up where we left off if you come back.
         Application records and documents are kept for as long as we support your application and then for up to six years for legal and accounting purposes.
-        You can ask us to delete your information sooner, unless we must keep it by law.
+        IP addresses recorded with page visits are deleted after 30 days, and security records (such as blocked attacks and failed staff logins)
+        after 90 days. You can ask us to delete your information sooner, unless we must keep it by law.
       </p>
     ),
   },
@@ -143,8 +146,9 @@ const sections: LegalSection[] = [
     title: "Cookies",
     body: (
       <p>
-        We use only the cookies needed for the website to work, such as keeping you signed in to your application. We do not use advertising or tracking cookies.
-        If this changes, we will update this policy and ask for your consent where required.
+        We use only the cookies needed for the website to work, such as keeping you signed in to your application. Our visit statistics do not use cookies
+        or store anything on your device, and we do not use advertising or tracking cookies. If your browser sends a “Do Not Track” or Global Privacy Control
+        signal, we do not record your visits in our statistics. If this changes, we will update this policy and ask for your consent where required.
       </p>
     ),
   },
@@ -168,7 +172,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="6 December 2026"
+      updated="23 December 2026"
       intro={<p>Your documents and personal details are important. This policy explains what we collect, why, who we share it with and the choices you have.</p>}
       sections={sections}
     />

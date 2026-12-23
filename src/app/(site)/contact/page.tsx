@@ -44,12 +44,13 @@ export default function ContactPage() {
               <Phone className="mt-0.5 h-7 w-7 shrink-0 text-brand-dark" />
               <div>
                 <span className="block text-sm">Call us (UK)</span>
-                <ul className="mt-1 grid gap-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-x-6">
+                <ul className="mt-1 grid gap-1">
                   {site.phones.map((p) => (
                     <li key={p.number}>
                       <a href={`tel:${p.number}`} className="font-display text-lg font-bold whitespace-nowrap text-ink hover:text-brand-dark">
                         {p.display}
                       </a>
+                      {p.name && <span className="ml-1.5 text-sm font-medium text-body">({p.name})</span>}
                     </li>
                   ))}
                 </ul>

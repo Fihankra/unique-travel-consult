@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { sendMessage } from "@/app/contact/actions";
+import { sendMessage } from "@/app/(site)/contact/actions";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { contactSubjects, destinationOptions, fundingOptions, studyLevels, type ContactFields, type ContactState } from "@/lib/contact";
 import { site, whatsappLink } from "@/lib/site";

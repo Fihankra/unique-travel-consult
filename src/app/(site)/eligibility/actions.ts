@@ -2,6 +2,8 @@
 
 import { z } from "zod";
 import { eligibilitySchema, reviewNotes, type EligibilityResult } from "@/lib/eligibility";
+import { headers } from "next/headers";
+import { logSecurityEvent } from "@/lib/security";
 import { createClient } from "@/lib/supabase/server";
 
 const MIN_FILL_MS = 10_000; // six steps take people well over 10 seconds
@@ -12,6 +14,13 @@ export async function submitEligibility(
 ): Promise<EligibilityResult> {
   // Spam checks: honeypot must be empty, and the quiz must not be finished impossibly fast.
   if (meta.company || (meta.startedAt && Date.now() - meta.startedAt < MIN_FILL_MS)) {
+    await logSecurityEvent(await headers(), {
+      kind: "spam_blocked",
+      blocked: true,
+      method: "POST",
+      path: "/eligibility",
+      detail: meta.company ? "Eligibility check: hidden field filled in" : "Eligibility check: finished too quickly",
+    });
     return { status: "success", notes: [] };
   }
 

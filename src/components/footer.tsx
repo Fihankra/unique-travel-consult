@@ -54,6 +54,7 @@ export function Footer() {
               <li key={p.number}>
                 <a href={`tel:${p.number}`} className="flex items-center gap-2 hover:text-brand">
                   <Phone className="h-4 w-4 shrink-0" /> {p.display}
+                  {p.name && <span className="text-white/50">({p.name})</span>}
                 </a>
               </li>
             ))}

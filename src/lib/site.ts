@@ -1,3 +1,13 @@
+// UK lines for calls (WhatsApp stays on the numbers in `site.whatsapp`). Add `name` to show who answers.
+type PhoneLine = { display: string; number: string; name?: string };
+const phoneLines: PhoneLine[] = [
+  { name: "Peter", display: "+44 7456 655645", number: "+447456655645" },
+  { display: "+44 7346 483877", number: "+447346483877" },
+  { display: "+44 7827 244742", number: "+447827244742" },
+  { display: "+44 7392 625361", number: "+447392625361" },
+  { display: "+44 7748 888575", number: "+447748888575" },
+];
+
 export const site = {
   name: "Unique Travel Consult",
   shortName: "Unique Travel",
@@ -9,13 +19,7 @@ export const site = {
     { label: "UK", display: "+44 7501 781029", number: "447501781029" },
     { label: "Ghana", display: "+233 54 425 4471", number: "233544254471" },
   ],
-  // UK office lines for calls (WhatsApp stays on the numbers above).
-  phones: [
-    { label: "UK", display: "+44 7346 483877", number: "+447346483877" },
-    { label: "UK", display: "+44 7827 244742", number: "+447827244742" },
-    { label: "UK", display: "+44 7392 625361", number: "+447392625361" },
-    { label: "UK", display: "+44 7748 888575", number: "+447748888575" },
-  ],
+  phones: phoneLines,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
 

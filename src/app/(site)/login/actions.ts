@@ -55,7 +55,7 @@ export async function studentSignOut() {
 export async function requestLoginLink(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const parsed = z.email().trim().toLowerCase().max(200).safeParse(formData.get("email"));
   if (!parsed.success) return { error: "Enter your email address." };
-  if (formData.get("company")) return { ok: "done" }; // honeypot
+  if (formData.get("hp_forgot_x9")) return { ok: "If that email has a student portal, we've sent it a sign-in link." }; // honeypot
 
   if (!emailConfigured()) {
     return { error: "We can't send emails just yet. Please ask your consultant for a new sign-in link, or message us on WhatsApp." };

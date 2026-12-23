@@ -15,6 +15,17 @@ export async function serviceInsert(table: string, rows: Record<string, unknown>
   if (!res.ok) console.error(`Insert into ${table} failed: ${res.status} ${await res.text()}`);
 }
 
+// Calls a database function with the secret key and returns its result (undefined on failure).
+export async function serviceRpcJson<T>(fn: string, args: Record<string, unknown> = {}): Promise<T | null | undefined> {
+  if (!serviceConfigured()) return undefined;
+  const res = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: "POST", headers: { ...headers(), Prefer: "return=representation" }, body: JSON.stringify(args), cache: "no-store" });
+  if (!res.ok) {
+    console.error(`RPC ${fn} failed: ${res.status} ${await res.text()}`);
+    return undefined;
+  }
+  return (await res.json()) as T | null;
+}
+
 export async function serviceRpc(fn: string, args: Record<string, unknown> = {}) {
   if (!serviceConfigured()) return;
   const res = await fetch(`${url}/rest/v1/rpc/${fn}`, { method: "POST", headers: headers(), body: JSON.stringify(args), cache: "no-store" });

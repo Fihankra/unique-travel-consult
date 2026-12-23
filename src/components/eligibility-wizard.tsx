@@ -48,6 +48,7 @@ export function EligibilityWizard() {
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState("");
+  const [duplicate, setDuplicate] = useState("");
   const [done, setDone] = useState<{ notes: string[] } | null>(null);
   const [pending, startTransition] = useTransition();
   const [startedAt] = useState(() => Date.now());
@@ -89,10 +90,14 @@ export function EligibilityWizard() {
     setErrors(found);
     if (Object.keys(found).length > 0) return;
     startTransition(async () => {
-      const res = await submitEligibility(answers, { company: honeypotRef.current?.value, startedAt });
+      const res = await submitEligibility(answers, { trap: honeypotRef.current?.value, startedAt });
       if (res.status === "success") {
         setDone({ notes: res.notes });
         topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      if (res.status === "duplicate") {
+        setDuplicate(res.message);
         return;
       }
       setFormError(res.message);
@@ -107,6 +112,7 @@ export function EligibilityWizard() {
   };
 
   if (done) return <ThankYou ref={topRef} name={answers.full_name} notes={done.notes} method={answers.contact_method} />;
+  if (duplicate) return <AlreadySent message={duplicate} email={answers.email} />;
 
   const last = step === steps.length - 1;
   const scoreOptions = answers.english_test ? englishScores[answers.english_test] : undefined;
@@ -264,7 +270,7 @@ export function EligibilityWizard() {
             {/* Spam trap: hidden from people, filled by bots */}
             <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
               <label>
-                Company <input ref={honeypotRef} type="text" tabIndex={-1} autoComplete="off" />
+                Leave this empty <input ref={honeypotRef} type="text" name="hp_eligibility_x9" tabIndex={-1} autoComplete="one-time-code" data-lpignore="true" data-1p-ignore />
               </label>
             </div>
           </>
@@ -396,6 +402,29 @@ function TextField(props: {
         }`}
       />
       {props.error && <p className="text-sm text-red-600">{props.error}</p>}
+    </div>
+  );
+}
+
+function AlreadySent({ message, email }: { message: string; email?: string }) {
+  return (
+    <div className="rounded-card border border-brand bg-white p-8 shadow-sm sm:p-10" role="alert">
+      <Info className="h-12 w-12 text-brand-dark" />
+      <h2 className="mt-4 text-3xl font-extrabold">You&apos;ve already applied</h2>
+      <p className="mt-3 text-lg">{message}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a
+          href={whatsappLink(site.whatsapp[0].number, `Hello, I already sent an eligibility check${email ? ` (${email})` : ""} and would like to update my answers.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-white hover:bg-ink-dark"
+        >
+          <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> Update my answers on WhatsApp
+        </a>
+        <Link href="/login" className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3.5 font-semibold text-ink hover:border-ink/40">
+          Approved already? Student login
+        </Link>
+      </div>
     </div>
   );
 }

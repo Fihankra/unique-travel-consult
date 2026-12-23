@@ -13,17 +13,18 @@ export async function sendMessage(_prev: ContactState, formData: FormData): Prom
   const values = Object.fromEntries(contactFields.map((f) => [f, String(formData.get(f) ?? "")])) as Record<ContactFields, string>;
 
   // Spam checks: hidden honeypot field must be empty, and the form must not be submitted too fast.
-  const honeypot = String(formData.get("company") ?? "");
+  // Browser autofill can fill the hidden field too, so only drop a message when the field is
+  // filled AND it was sent impossibly fast. Real messages are never silently thrown away.
+  const honeypot = String(formData.get("hp_contact_x9") ?? "");
   const startedAt = Number(formData.get("started_at") ?? 0);
-  // started_at is set once the page's JavaScript runs; if it is missing (very early submit), rely on the honeypot alone.
-  if (honeypot || (startedAt > 0 && Date.now() - startedAt < MIN_FILL_MS)) {
+  if (honeypot && (startedAt === 0 || Date.now() - startedAt < MIN_FILL_MS)) {
     // Pretend it worked so bots get no signal.
     await logSecurityEvent(await headers(), {
       kind: "spam_blocked",
       blocked: true,
       method: "POST",
       path: "/contact",
-      detail: honeypot ? "Contact form: hidden field filled in" : "Contact form: sent too quickly",
+      detail: "Contact form: hidden field filled in and sent within seconds",
     });
     return { status: "success" };
   }

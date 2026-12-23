@@ -1,7 +1,7 @@
 import { clientIp, clientLocation } from "@/lib/request-info";
 import { serviceInsert } from "@/lib/supabase/service";
 
-export type SecurityKind = "scanner_probe" | "injection_attempt" | "bad_bot" | "failed_login" | "spam_blocked";
+export type SecurityKind = "scanner_probe" | "injection_attempt" | "bad_bot" | "failed_login" | "spam_blocked" | "duplicate_blocked";
 
 // Paths this site never serves; requests for them come from vulnerability scanners.
 const PROBE =

@@ -192,7 +192,8 @@ export const stepFields: (keyof EligibilityAnswers)[][] = [
 
 export type EligibilityResult =
   | { status: "success"; notes: string[] }
-  | { status: "error"; message: string; fieldErrors?: Record<string, string[]> };
+  | { status: "error"; message: string; fieldErrors?: Record<string, string[]> }
+  | { status: "duplicate"; message: string };
 
 const WEAK_ENGLISH = new Set(["Below 5.0", "5.0", "5.5", "Below 60", "Below 50", "Below 95", "D7 or below"]);
 

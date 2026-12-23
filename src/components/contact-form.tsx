@@ -79,7 +79,7 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
       <input ref={startedAtRef} type="hidden" name="started_at" defaultValue="" />
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
         <label>
-          Company <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+          Leave this empty <input type="text" name="hp_contact_x9" tabIndex={-1} autoComplete="one-time-code" data-lpignore="true" data-1p-ignore />
         </label>
       </div>
 

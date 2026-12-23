@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AlertTriangle, Bot, Bug, FileSearch, KeyRound, MailWarning, ShieldAlert, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Bot, Bug, Copy, FileSearch, KeyRound, MailWarning, ShieldAlert, ShieldCheck } from "lucide-react";
 import { PagedTable } from "@/components/admin/paged-table";
 import { DailyChart, type DailyPoint } from "@/components/admin/daily-chart";
 import { requirePermission } from "@/lib/auth";
@@ -56,7 +56,8 @@ const ranges = [
 ];
 
 // More requests than this from one IP in a single hour is flagged.
-const HIGH_RATE_PER_HOUR = 120;
+// Busy, shared mobile networks are normal for our visitors; only flag clearly abnormal traffic.
+const HIGH_RATE_PER_HOUR = 100;
 
 const kinds: Record<string, { label: string; icon: typeof Bug }> = {
   scanner_probe: { label: "Scanner probe", icon: FileSearch },
@@ -64,6 +65,7 @@ const kinds: Record<string, { label: string; icon: typeof Bug }> = {
   bad_bot: { label: "Attack tool", icon: Bot },
   failed_login: { label: "Failed staff login", icon: KeyRound },
   spam_blocked: { label: "Form spam blocked", icon: MailWarning },
+  duplicate_blocked: { label: "Repeat eligibility check", icon: Copy },
 };
 
 export default function AnalyticsPage(props: PageProps<"/admin/analytics">) {

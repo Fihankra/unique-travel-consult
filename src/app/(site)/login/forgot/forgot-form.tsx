@@ -18,7 +18,7 @@ export function ForgotForm() {
         Email
         <input name="email" type="email" autoComplete="email" required className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
       </label>
-      <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      <input name="hp_forgot_x9" tabIndex={-1} autoComplete="one-time-code" className="hidden" aria-hidden />
       <button type="submit" disabled={pending} className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-white transition hover:bg-ink-dark disabled:opacity-60">
         {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />} Send me a link
       </button>

@@ -277,6 +277,7 @@ const kindLabel: Record<string, string> = {
   bad_bot: "Attack tools",
   failed_login: "Failed staff logins",
   spam_blocked: "Form spam",
+  duplicate_blocked: "Repeat eligibility checks",
 };
 
 function Greeting({ staff, live }: { staff: Staff; live?: number }) {

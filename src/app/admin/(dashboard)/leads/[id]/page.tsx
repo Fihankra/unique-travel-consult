@@ -87,8 +87,8 @@ async function Lead({ params }: { params: PageProps<"/admin/leads/[id]">["params
               ) : canApprove ? (
                 <ActionForm action={approveLead} className="grid gap-3">
                   <p className="text-sm">
-                    Approve {d.full_name.split(" ")[0]} to give them a portal where they upload documents, follow their progress and message their consultant. They get a link
-                    to set their password.
+                    Approve {d.full_name.split(" ")[0]} to give them a portal where they upload documents, follow their progress and message their consultant. They get a link by email
+                    and WhatsApp to set their password.
                   </p>
                   <input type="hidden" name="leadId" value={d.id} />
                   <div className="flex flex-wrap items-end gap-2">

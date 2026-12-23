@@ -65,12 +65,25 @@ export const flagFor = (slug: string) =>
   ({ usa: "🇺🇸", canada: "🇨🇦", australia: "🇦🇺", uk: "🇬🇧", germany: "🇩🇪", ireland: "🇮🇪", finland: "🇫🇮" })[slug] ?? "";
 
 // A WhatsApp link only when the number includes a country code.
-export function whatsappFor(phone: string | null | undefined) {
+// International digits for WhatsApp, or null. Numbers with a country code (+ or 00) are used as
+// they are. Local numbers are read as Ghanaian (0XX XXX XXXX, 10 digits) or UK mobiles
+// (07XXX XXXXXX, 11 digits), the two places most students write from.
+export function whatsappDigits(phone: string | null | undefined) {
   if (!phone) return null;
   const trimmed = phone.trim();
   const digits = trimmed.replace(/\D/g, "");
-  if (!(trimmed.startsWith("+") || digits.startsWith("00")) || digits.length < 10) return null;
-  return `https://wa.me/${digits.replace(/^00/, "")}`;
+  if (trimmed.startsWith("+") || digits.startsWith("00")) {
+    const intl = digits.replace(/^00/, "");
+    return intl.length >= 10 ? intl : null;
+  }
+  if (/^0[235]\d{8}$/.test(digits)) return `233${digits.slice(1)}`;
+  if (/^07\d{9}$/.test(digits)) return `44${digits.slice(1)}`;
+  return null;
+}
+
+export function whatsappFor(phone: string | null | undefined) {
+  const d = whatsappDigits(phone);
+  return d ? `https://wa.me/${d}` : null;
 }
 
 export const formatDateTime = (iso: string) =>

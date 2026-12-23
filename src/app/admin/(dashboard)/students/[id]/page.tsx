@@ -335,7 +335,7 @@ async function Student({ params }: { params: PageProps<"/admin/students/[id]">["
               <ActionForm action={sendLoginLink} className="mt-3 flex flex-wrap gap-2">
                 <input type="hidden" name="applicationId" value={a.id} />
                 <SubmitButton className={ghost.replace("text-xs", "text-sm")}>
-                  <KeyRound className="h-4 w-4" /> {emailConfigured() ? "Email a new sign-in link" : "Create a new sign-in link"}
+                  <KeyRound className="h-4 w-4" /> {emailConfigured() ? "Email and WhatsApp a new sign-in link" : "New sign-in link for WhatsApp"}
                 </SubmitButton>
               </ActionForm>
             </Panel>

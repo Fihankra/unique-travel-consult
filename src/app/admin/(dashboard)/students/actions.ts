@@ -5,7 +5,7 @@ import { z } from "zod";
 import type { FormState } from "@/components/admin/action-form";
 import { assertPermission, requireAdmin } from "@/lib/auth";
 import { emailConfigured, emails, sendEmail } from "@/lib/email";
-import { label, options } from "@/lib/labels";
+import { label, options, whatsappDigits } from "@/lib/labels";
 import { signInLink, siteOrigin } from "@/lib/links";
 import { stages } from "@/lib/portal";
 import { createClient } from "@/lib/supabase/server";
@@ -18,10 +18,9 @@ const done = (ok: string, extra: Partial<FormState> = {}): FormState => {
 };
 const fail = (error: string): FormState => ({ error, at: Date.now() });
 // A wa.me link that opens WhatsApp with the sign-in message ready to send. Without a usable
-// number (it needs the country code), WhatsApp opens and staff pick the contact.
+// number, WhatsApp opens and staff pick the contact.
 function whatsappInvite(number: string | null | undefined, text: string) {
-  const digits = (number ?? "").trim().startsWith("+") || (number ?? "").trim().startsWith("00") ? (number ?? "").replace(/\D/g, "").replace(/^00/, "") : "";
-  return `https://wa.me/${digits.length >= 10 ? digits : ""}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${whatsappDigits(number) ?? ""}?text=${encodeURIComponent(text)}`;
 }
 
 const staffName = (p: { first_name: string | null; surname: string | null } | null | undefined) =>
